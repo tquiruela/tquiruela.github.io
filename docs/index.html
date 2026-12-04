@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Louise Quiruela</title>
+<meta name="description" content="IT specialist and Shopify developer. Systems administration, HubSpot and Slack administration, Shopify storefronts, reporting and automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: single column ledger. Wide label rail on the left, content on the right; stacks to one column on phones. */
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --ink:#10202c; --muted:#4d5f6c; --line:#d5dde3;
+  --accent:#0a6b73; --accent-ink:#ffffff; --signal:#c2410c;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d171e; --surface:#14222c; --ink:#e8eef2; --muted:#9db0bc; --line:#26394650;
+  --accent:#4fc3cc; --accent-ink:#06242a; --signal:#fb923c; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d171e; --surface:#14222c; --ink:#e8eef2; --muted:#9db0bc; --line:#263946;
+  --accent:#4fc3cc; --accent-ink:#06242a; --signal:#fb923c; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.mark{font:500 .95rem var(--mono);color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.top nav a{font:500 .9rem var(--body);color:var(--muted);text-decoration:none;padding:4px 0}
+.top nav a:hover{color:var(--accent)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">TLQ / portfolio</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.kicker{font:500 .8rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:700;letter-spacing:-.02em}
+.hero .role{font:500 clamp(1.1rem,2.6vw,1.45rem)/1.35 var(--display);margin-top:14px;color:var(--ink)}
+.hero .lede{margin-top:18px;max-width:58ch;color:var(--muted);font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font:600 .95rem var(--body);text-decoration:none;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 20px;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font:500 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.facts dd{margin:0;text-align:right;font-weight:500}
+@media (max-width:760px){.hero{padding:36px 0}.hero .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">IT specialist · Shopify developer</p>
+      <h1>Tom Louise Quiruela</h1>
+      <p class="role">I keep small teams running and build the systems, storefronts and reports they rely on.</p>
+      <p class="lede">Sole IT owner for an 80-person organization, Slack and HubSpot administrator, and the developer behind two live Shopify stores. I work remotely from the Philippines and support US teams.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See selected work</a>
+        <a class="btn ghost" href="https://github.com/tquiruela">GitHub profile</a>
+      </div>
+    </div>
+    <dl class="facts" aria-label="At a glance">
+      <div><dt>Based</dt><dd>Philippines, remote</dd></div>
+      <div><dt>Supports</dt><dd>US teams, 80 users</dd></div>
+      <div><dt>Stack</dt><dd>Shopify · HubSpot · Slack</dd></div>
+      <div><dt>Open to</dt><dd>IT lead, Shopify, data, 3PL</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.sec{padding:56px 0;border-bottom:1px solid var(--line)}
+.sec .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 40px}
+.label{font:500 .8rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding-top:8px}
+.sec h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin-bottom:24px;font-weight:700;letter-spacing:-.01em}
+@media (max-width:760px){.sec{padding:40px 0}.sec .wrap{grid-template-columns:1fr;gap:6px}.label{padding-top:0}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h3{font-size:1.2rem;font-weight:700}
+.card p{color:var(--muted);font-size:.97rem}
+.tag{align-self:flex-start;font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.live{color:var(--accent);border-color:var(--accent)}
+.tag.build{color:var(--signal);border-color:var(--signal)}
+.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:.95rem}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem}
+.card li{margin:3px 0}
+</style>
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="label">01 / Work</div>
+    <div>
+      <h2>Selected work</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="tag live">Live store</span>
+          <h3>MUA Supply</h3>
+          <p>Shopify storefront I designed and developed, then kept improving: homepage, Shop by Brands and Categories navigation, and theme fixes that hold up on phones and desktops in both orientations.</p>
+          <div class="links"><a href="https://muasupply.com">muasupply.com</a></div>
+        </article>
+        <article class="card">
+          <span class="tag live">Live store</span>
+          <h3>Nail Supply Online</h3>
+          <p>A second Shopify store for US customers. Work covers search quality, brand and category browsing, sales tax setup for Texas, and a theme built to take future Shopify updates cleanly.</p>
+          <div class="links"><a href="https://nailsupplyonline.com">nailsupplyonline.com</a></div>
+        </article>
+        <article class="card">
+          <span class="tag live">Operations</span>
+          <h3>HubSpot reporting</h3>
+          <p>Recurring month-to-date and end-of-day activity reports by person, a deal dashboard for the annual renewal season, and a monthly export audit. Built so managers read one page instead of pulling data by hand.</p>
+        </article>
+        <article class="card">
+          <span class="tag live">Infrastructure</span>
+          <h3>Two-country network routing</h3>
+          <p>Planned and configured VPN routing so an overseas office reaches US services through a US exit point, alongside a US office on its own ISP. Covers hardware choice, cost approval and rollout.</p>
+        </article>
+        <article class="card">
+          <span class="tag build">In progress</span>
+          <h3>Local AI agent</h3>
+          <p>A private assistant running on Ollama on my own hardware, with its resources kept local. I use it to test how far an on-device agent can take over routine IT and reporting tasks.</p>
+        </article>
+        <article class="card">
+          <span class="tag build">In progress</span>
+          <h3>Shopify AI shopping chat</h3>
+          <p>A product concept for an AI chat that helps shoppers find items in a store catalog, planned as a paid Shopify app and piloted on my own store first.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.focus div{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
+.focus h3{font-size:1.1rem;margin-bottom:8px}
+.focus p{color:var(--muted);font-size:.95rem}
+</style>
+<section class="sec" id="focus">
+  <div class="wrap">
+    <div class="label">02 / Focus</div>
+    <div>
+      <h2>What I am good at</h2>
+      <div class="focus">
+        <div><h3>Run IT alone, well</h3><p>Accounts, devices, onboarding and offboarding, and daily requests for about 80 people, with a written log of every task.</p></div>
+        <div><h3>Admin SaaS tools</h3><p>Administer Slack and HubSpot, tidy notification noise, route tickets to the right queue and keep access current as staff change.</p></div>
+        <div><h3>Build Shopify stores</h3><p>Theme work, collections, navigation, search and tax setup, checked on every screen size before it ships.</p></div>
+        <div><h3>Turn data into reports</h3><p>Commission reconciliation across many carriers, call metrics, activity and export audits delivered on a fixed schedule.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl h3{font-size:1.15rem}
+.tl .meta{font:500 .8rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tl p{color:var(--muted);max-width:66ch}
+.note{margin-top:20px;font-size:.88rem;color:var(--muted)}
+</style>
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="label">03 / Experience</div>
+    <div>
+      <h2>Experience</h2>
+      <ul class="tl">
+        <li>
+          <span class="meta">Current · remote</span>
+          <h3>IT Specialist, 3PL fulfillment</h3>
+          <p>Support for a logistics and fulfillment operation: systems, user support and tooling that keep orders moving.</p>
+        </li>
+        <li>
+          <span class="meta">Since 2022 · remote</span>
+          <h3>IT lead, insurance agency</h3>
+          <p>Sole IT person for about 80 users across a US office and an overseas office. Slack and HubSpot admin, phone system, email provisioning, network routing and recurring operational reports.</p>
+        </li>
+        <li>
+          <span class="meta">Since 2023</span>
+          <h3>Shopify developer, independent</h3>
+          <p>Design, build and maintenance of two ecommerce stores, from theme to tax setup.</p>
+        </li>
+        <li>
+          <span class="meta">Almost 8 years</span>
+          <h3>IBEX Global</h3>
+          <p>Long tenure in a large customer-experience operation before moving fully into IT and ecommerce work.</p>
+        </li>
+      </ul>
+      <p class="note">Full history and references are available on request.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.skills h3{font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:.92rem}
+</style>
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="label">04 / Skills</div>
+    <div>
+      <h2>Tools and skills</h2>
+      <div class="skills">
+        <div><h3>Ecommerce</h3><ul class="chips"><li>Shopify themes</li><li>Liquid</li><li>Collections and navigation</li><li>Sales tax setup</li><li>Responsive QA</li></ul></div>
+        <div><h3>Business systems</h3><ul class="chips"><li>HubSpot admin</li><li>HubSpot reports</li><li>Slack admin</li><li>RingCentral</li><li>Google Workspace</li></ul></div>
+        <div><h3>IT operations</h3><ul class="chips"><li>User support</li><li>Onboarding</li><li>VPN and routing</li><li>UniFi</li><li>Email provisioning</li></ul></div>
+        <div><h3>Data and automation</h3><ul class="chips"><li>Reporting</li><li>Spreadsheets</li><li>Ollama</li><li>Workflow automation</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact p{max-width:56ch;color:var(--muted);margin-bottom:20px;font-size:1.05rem}
+.foot{padding:28px 0 40px;color:var(--muted);font-size:.88rem}
+</style>
+<section class="sec contact" id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <div class="label">05 / Contact</div>
+    <div>
+      <h2>Let's talk</h2>
+      <p>I am open to IT leadership, Shopify development, data analyst and 3PL logistics roles. Message me through GitHub and I will reply with my resume and references.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/tquiruela">github.com/tquiruela</a>
+        <a class="btn ghost" href="https://muasupply.com">See a live store</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">© 2026 Tom Louise Quiruela</div></footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Louise Quiruela</title>
+<meta name="description" content="IT specialist and Shopify developer. Systems administration, HubSpot and Slack administration, Shopify storefronts, reporting and automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --ink:#10202c; --muted:#4d5f6c; --line:#d5dde3;
+  --accent:#0a6b73; --accent-ink:#ffffff; --signal:#c2410c;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d171e; --surface:#14222c; --ink:#e8eef2; --muted:#9db0bc; --line:#263946;
+  --accent:#4fc3cc; --accent-ink:#06242a; --signal:#fb923c; color-scheme:dark;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.mark{font:500 .95rem var(--mono);color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.top nav a{font:500 .9rem var(--body);color:var(--muted);text-decoration:none;padding:4px 0}
+.top nav a:hover{color:var(--accent)}
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.kicker{font:500 .8rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:700;letter-spacing:-.02em}
+.hero .role{font:500 clamp(1.1rem,2.6vw,1.45rem)/1.35 var(--display);margin-top:14px;color:var(--ink)}
+.hero .lede{margin-top:18px;max-width:58ch;color:var(--muted);font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font:600 .95rem var(--body);text-decoration:none;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 20px;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font:500 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.facts dd{margin:0;text-align:right;font-weight:500}
+@media (max-width:760px){.hero{padding:36px 0}.hero .wrap{grid-template-columns:1fr;gap:28px}}
+.sec{padding:56px 0;border-bottom:1px solid var(--line)}
+.sec .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 40px}
+.label{font:500 .8rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding-top:8px}
+.sec h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin-bottom:24px;font-weight:700;letter-spacing:-.01em}
+@media (max-width:760px){.sec{padding:40px 0}.sec .wrap{grid-template-columns:1fr;gap:6px}.label{padding-top:0}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h3{font-size:1.2rem;font-weight:700}
+.card p{color:var(--muted);font-size:.97rem}
+.tag{align-self:flex-start;font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.live{color:var(--accent);border-color:var(--accent)}
+.tag.build{color:var(--signal);border-color:var(--signal)}
+.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:.95rem}
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.focus div{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
+.focus h3{font-size:1.1rem;margin-bottom:8px}
+.focus p{color:var(--muted);font-size:.95rem}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl h3{font-size:1.15rem}
+.tl .meta{font:500 .8rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tl p{color:var(--muted);max-width:66ch}
+.note{margin-top:20px;font-size:.88rem;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.skills h3{font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:.92rem}
+.contact p{max-width:56ch;color:var(--muted);margin-bottom:20px;font-size:1.05rem}
+.foot{padding:28px 0 40px;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">TLQ / portfolio</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">IT specialist · Shopify developer</p>
+      <h1>Tom Louise Quiruela</h1>
+      <p class="role">I keep small teams running and build the systems, storefronts and reports they rely on.</p>
+      <p class="lede">Sole IT owner for an 80-person organization, Slack and HubSpot administrator, and the developer behind two live Shopify stores. I work remotely from the Philippines and support US teams.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See selected work</a>
+        <a class="btn ghost" href="https://github.com/tquiruela">GitHub profile</a>
+      </div>
+    </div>
+    <dl class="facts" aria-label="At a glance">
+      <div><dt>Based</dt><dd>Philippines, remote</dd></div>
+      <div><dt>Supports</dt><dd>US teams, 80 users</dd></div>
+      <div><dt>Stack</dt><dd>Shopify · HubSpot · Slack</dd></div>
+      <div><dt>Open to</dt><dd>IT lead, Shopify, data, 3PL</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="label">01 / Work</div>
+    <div>
+      <h2>Selected work</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="tag live">Live store</span>
+          <h3>MUA Supply</h3>
+          <p>Shopify storefront I designed and developed, then kept improving: homepage, Shop by Brands and Categories navigation, and theme fixes that hold up on phones and desktops in both orientations.</p>
+          <div class="links"><a href="https://muasupply.com">muasupply.com</a></div>
+        </article>
+        <article class="card">
+          <span class="tag live">Live store</span>
+          <h3>Nail Supply Online</h3>
+          <p>A second Shopify store for US customers. Work covers search quality, brand and category browsing, sales tax setup for Texas, and a theme built to take future Shopify updates cleanly.</p>
+          <div class="links"><a href="https://nailsupplyonline.com">nailsupplyonline.com</a></div>
+        </article>
+        <article class="card">
+          <span class="tag live">Operations</span>
+          <h3>HubSpot reporting</h3>
+          <p>Recurring month-to-date and end-of-day activity reports by person, a deal dashboard for the annual renewal season, and a monthly export audit. Built so managers read one page instead of pulling data by hand.</p>
+        </article>
+        <article class="card">
+          <span class="tag live">Infrastructure</span>
+          <h3>Two-country network routing</h3>
+          <p>Planned and configured VPN routing so an overseas office reaches US services through a US exit point, alongside a US office on its own ISP. Covers hardware choice, cost approval and rollout.</p>
+        </article>
+        <article class="card">
+          <span class="tag build">In progress</span>
+          <h3>Local AI agent</h3>
+          <p>A private assistant running on Ollama on my own hardware, with its resources kept local. I use it to test how far an on-device agent can take over routine IT and reporting tasks.</p>
+        </article>
+        <article class="card">
+          <span class="tag build">In progress</span>
+          <h3>Shopify AI shopping chat</h3>
+          <p>A product concept for an AI chat that helps shoppers find items in a store catalog, planned as a paid Shopify app and piloted on my own store first.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="focus">
+  <div class="wrap">
+    <div class="label">02 / Focus</div>
+    <div>
+      <h2>What I am good at</h2>
+      <div class="focus">
+        <div><h3>Run IT alone, well</h3><p>Accounts, devices, onboarding and offboarding, and daily requests for about 80 people, with a written log of every task.</p></div>
+        <div><h3>Admin SaaS tools</h3><p>Administer Slack and HubSpot, tidy notification noise, route tickets to the right queue and keep access current as staff change.</p></div>
+        <div><h3>Build Shopify stores</h3><p>Theme work, collections, navigation, search and tax setup, checked on every screen size before it ships.</p></div>
+        <div><h3>Turn data into reports</h3><p>Commission reconciliation across many carriers, call metrics, activity and export audits delivered on a fixed schedule.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="label">03 / Experience</div>
+    <div>
+      <h2>Experience</h2>
+      <ul class="tl">
+        <li>
+          <span class="meta">Current · remote</span>
+          <h3>IT Specialist, 3PL fulfillment</h3>
+          <p>Support for a logistics and fulfillment operation: systems, user support and tooling that keep orders moving.</p>
+        </li>
+        <li>
+          <span class="meta">Since 2022 · remote</span>
+          <h3>IT lead, insurance agency</h3>
+          <p>Sole IT person for about 80 users across a US office and an overseas office. Slack and HubSpot admin, phone system, email provisioning, network routing and recurring operational reports.</p>
+        </li>
+        <li>
+          <span class="meta">Since 2023</span>
+          <h3>Shopify developer, independent</h3>
+          <p>Design, build and maintenance of two ecommerce stores, from theme to tax setup.</p>
+        </li>
+        <li>
+          <span class="meta">Almost 8 years</span>
+          <h3>IBEX Global</h3>
+          <p>Long tenure in a large customer-experience operation before moving fully into IT and ecommerce work.</p>
+        </li>
+      </ul>
+      <p class="note">Full history and references are available on request.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="label">04 / Skills</div>
+    <div>
+      <h2>Tools and skills</h2>
+      <div class="skills">
+        <div><h3>Ecommerce</h3><ul class="chips"><li>Shopify themes</li><li>Liquid</li><li>Collections and navigation</li><li>Sales tax setup</li><li>Responsive QA</li></ul></div>
+        <div><h3>Business systems</h3><ul class="chips"><li>HubSpot admin</li><li>HubSpot reports</li><li>Slack admin</li><li>RingCentral</li><li>Google Workspace</li></ul></div>
+        <div><h3>IT operations</h3><ul class="chips"><li>User support</li><li>Onboarding</li><li>VPN and routing</li><li>UniFi</li><li>Email provisioning</li></ul></div>
+        <div><h3>Data and automation</h3><ul class="chips"><li>Reporting</li><li>Spreadsheets</li><li>Ollama</li><li>Workflow automation</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec contact" id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <div class="label">05 / Contact</div>
+    <div>
+      <h2>Let's talk</h2>
+      <p>I am open to IT leadership, Shopify development, data analyst and 3PL logistics roles. Message me through GitHub and I will reply with my resume and references.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/tquiruela">github.com/tquiruela</a>
+        <a class="btn ghost" href="https://muasupply.com">See a live store</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">© 2026 Tom Louise Quiruela</div></footer>
+</body>
+</html>
