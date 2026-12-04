@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buy me a coffee · Tom Louise Quiruela</title>
+<meta name="description" content="Enjoyed my work or a free tip? Scan the GCash / InstaPay QR code to buy Tom Louise Quiruela a coffee.">
+<meta name="theme-color" content="#0a1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buy me a coffee · Tom Louise Quiruela">
+<meta property="og:description" content="Scan the GCash / InstaPay QR code to say thanks.">
+<meta property="og:url" content="https://tquiruela.github.io/coffee/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tquiruela.github.io/coffee/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1220'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%232dd4bf'%3ETQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1220; --ink-2:#101b2e; --ink-3:#18263d;
+  --paper:#f5f7fa; --card:#ffffff; --line:#e2e8f0; --line-d:rgba(255,255,255,.12);
+  --text:#101827; --muted:#526074; --muted-d:#9fb0c6;
+  --teal:#14b8a6; --teal-d:#0f766e; --mint:#5eead4; --amber:#fbbf24;
+  --radius:18px; --maxw:1120px;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--text);background:var(--ink);line-height:1.65;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(var(--maxw),100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:#000;padding:10px 16px;border-radius:8px;z-index:100;font-weight:600}
+.skip:focus{left:12px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* NAV (same as home page) */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,18,32,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line-d)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;padding-top:env(safe-area-inset-top)}
+.brand{font-family:var(--mono);font-size:.85rem;color:#fff;display:flex;align-items:center;gap:10px}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0ea5e9);color:var(--ink);font-family:var(--display);font-weight:800;font-size:.95rem}
+.links{display:flex;gap:6px;list-style:none;align-items:center}
+.links a{display:block;white-space:nowrap;padding:8px 14px;border-radius:999px;color:var(--muted-d);font-size:.92rem;font-weight:500;transition:.2s}
+.links a:hover,.links a.on{color:#fff;background:rgba(255,255,255,.08)}
+.links a.coffee{display:inline-flex;align-items:center;gap:8px;color:#04201d;background:linear-gradient(135deg,var(--amber),#f59e0b);font-weight:600}
+.links a.coffee:hover,.links a.coffee.on{color:#04201d;background:linear-gradient(135deg,#fcd34d,#f59e0b)}
+.links a.coffee svg{width:16px;height:16px}
+.burger{display:none;background:none;border:1px solid var(--line-d);color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;transition:.25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* PAGE */
+main{flex:1;position:relative;isolation:isolate;padding:clamp(110px,15vh,150px) 0 clamp(56px,8vh,90px);overflow:hidden;display:flex;align-items:center}
+main::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(600px 420px at 82% 22%,rgba(251,191,36,.20),transparent 70%),
+  radial-gradient(520px 380px at 6% 88%,rgba(20,184,166,.24),transparent 70%)}
+main::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 72%)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,84px);align-items:center;width:min(var(--maxw),100% - 40px);margin-inline:auto}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line-d);border-radius:999px;background:rgba(255,255,255,.05);color:var(--amber);margin-bottom:26px}
+.badge svg{width:16px;height:16px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1;letter-spacing:-.035em;color:#fff}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--amber),#fb923c 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,2.3vw,1.5rem);line-height:1.3;color:#e6edf7;margin:24px 0 14px;max-width:30ch;letter-spacing:-.01em}
+.sub{color:var(--muted-d);max-width:52ch}
+.steps{list-style:none;counter-reset:s;margin:28px 0 0;display:grid;gap:12px;max-width:52ch}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;color:#d7e1ee;font-size:.97rem}
+.steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;color:#04201d;background:linear-gradient(135deg,var(--mint),var(--teal));margin-top:1px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:.98rem;min-height:48px;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.pri{background:linear-gradient(135deg,var(--mint),var(--teal));color:#04201d;box-shadow:0 10px 30px -10px rgba(20,184,166,.7)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(20,184,166,.85)}
+.btn.ghost{border-color:var(--line-d);color:#fff;background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px}
+
+/* QR card */
+.qr{justify-self:center;width:100%;max-width:360px;background:#fff;border-radius:26px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.qr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 10px}
+.qr-top b{font-family:var(--display);font-weight:800;color:#0a1220;letter-spacing:-.02em;font-size:1.05rem}
+.qr-top span{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#0f766e;background:#ccfbf1;border:1px solid #99f6e4;border-radius:99px;padding:3px 10px}
+.crop{position:relative;width:100%;aspect-ratio:507/595;overflow:hidden;border-radius:14px;background:#fff}
+.crop img{position:absolute;width:128.4%;max-width:none;height:auto;left:-14.2%;top:-57.14%;-webkit-user-drag:none;user-select:none}
+.qr-note{padding:12px 10px 6px;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.45}
+.hint{margin-top:16px;color:var(--mint);font-size:.88rem;max-width:52ch}
+.fine{margin-top:22px;color:var(--muted-d);font-size:.88rem;max-width:52ch}
+.fine a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+
+footer{background:var(--ink);border-top:1px solid var(--line-d);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted-d);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a:hover{color:var(--mint)}
+
+/* RESPONSIVE: phone + desktop, portrait + landscape */
+@media (max-width:980px){
+  .burger{display:block}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 20px;background:rgba(10,18,32,.97);border-bottom:1px solid var(--line-d);display:none;max-height:calc(100vh - 68px);overflow:auto}
+  .links.open{display:flex}
+  .links a{padding:14px 12px;font-size:1.05rem}
+  .links a.coffee{margin-top:6px;justify-content:center}
+}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr;gap:40px}
+  .qr{max-width:340px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+}
+/* landscape phones / short windows: keep text and QR side by side, tighter spacing */
+@media (max-height:520px) and (orientation:landscape){
+  main{padding:88px 0 40px}
+  .grid{grid-template-columns:1.1fr .9fr;gap:28px}
+  .badge{margin-bottom:14px}
+  .lede{margin:14px 0 8px}
+  .steps{margin-top:16px;gap:8px}
+  .cta{margin-top:18px}
+  h1{font-size:clamp(2rem,5.4vw,3rem)}
+  .qr{max-width:250px;padding:10px;border-radius:20px}
+  .qr-note{display:none}
+  .links{max-height:calc(100vh - 68px)}
+}
+@media (max-width:760px) and (max-height:520px) and (orientation:landscape){
+  .grid{grid-template-columns:1fr 1fr}
+  .cta .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.burger,.cta,.skip{display:none}body,main{background:#fff!important;color:#000!important}*{color:#000!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="Tom Louise Quiruela, home"><b>TQ</b><span>tquiruela</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="links" id="menu">
+      <li><a href="../#work">Work</a></li>
+      <li><a href="../#focus">Focus</a></li>
+      <li><a href="../#experience">Experience</a></li>
+      <li><a href="../#skills">Skills</a></li>
+      <li><a href="../#certifications">Certifications</a></li>
+      <li><a href="../#contact">Contact</a></li>
+      <li><a class="coffee on" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>Buy me a coffee</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="grid">
+    <div>
+      <div class="badge eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>Optional, always appreciated</div>
+      <h1>Buy me a <em>coffee</em></h1>
+      <p class="lede">If my work saved you time, a coffee keeps the next project going.</p>
+      <p class="sub">Everything on this site is free to look at. If you would like to say thanks, scan the QR code with GCash or any bank or e-wallet app that supports InstaPay QR in the Philippines.</p>
+      <ol class="steps">
+        <li><span>Open GCash or any bank or e-wallet app that supports InstaPay QR.</span></li>
+        <li><span>On a computer, scan the code with your phone. On your phone, tap <b>Save QR image</b> (or press and hold the QR and choose Save), then in GCash tap <b>Scan QR</b> and pick it from your gallery.</span></li>
+        <li><span>Enter any amount you like and send. Thank you!</span></li>
+      </ol>
+      <div class="cta">
+        <a class="btn pri" id="saveQr" href="../img/6095952009723843109.jpg" download="tquiruela-gcash-qr.jpg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>Save QR image</a>
+        <a class="btn ghost" href="../">Back to portfolio</a>
+      </div>
+      <p class="hint" id="hint" hidden>Tip: if nothing downloads, press and hold the QR code and choose Save to Photos.</p>
+      <p class="fine">Transfer fees may apply, depending on your bank or app. Outside the Philippines? A message on <a href="https://www.linkedin.com/in/tl-quiruela/" target="_blank" rel="noopener">LinkedIn</a> is just as welcome.</p>
+    </div>
+
+    <figure class="qr">
+      <div class="qr-top"><b>GCash</b><span>InstaPay QR</span></div>
+      <div class="crop" role="img" aria-label="GCash InstaPay QR code for Tom Louise Quiruela. Scan it with GCash or another InstaPay-enabled banking app to send a tip."><img src="../img/6095952009723843109.jpg" width="651" height="1280" alt="" decoding="async" draggable="false"></div>
+      <figcaption class="qr-note">Scan with your banking or e-wallet app</figcaption>
+    </figure>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Tom Louise Quiruela</span><a href="../">← Back to portfolio</a></div></footer>
+
+<script>
+(function(){
+  var d=document,b=d.querySelector('.burger'),m=d.getElementById('menu');
+  function close(){m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')}
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+
+(function(){
+  var a=document.getElementById('saveQr'),h=document.getElementById('hint');
+  if(!a)return;
+  var touch=matchMedia('(pointer:coarse)').matches; if(touch&&h)h.hidden=false;
+  a.addEventListener('click',function(e){
+    if(!(navigator.canShare&&navigator.share&&touch))return;   // phones: use the share sheet (Save Image / Photos)
+    e.preventDefault();
+    fetch(a.href).then(function(r){return r.blob()}).then(function(b){
+      var f=new File([b],'tquiruela-gcash-qr.jpg',{type:'image/jpeg'});
+      if(navigator.canShare({files:[f]}))return navigator.share({files:[f],title:'GCash QR'});
+      location.href=a.href;
+    }).catch(function(err){if(err&&err.name==='AbortError')return;location.href=a.href});
+  });
+})();
+</script>
+</body>
+</html>
