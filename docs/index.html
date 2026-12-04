@@ -17,6 +17,444 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Tom Louise Quiruela","jobTitle":"IT Specialist and Shopify Developer","url":"https://tquiruela.github.io/","sameAs":["https://github.com/tquiruela","https://www.linkedin.com/in/tl-quiruela/"],"knowsAbout":["Shopify","HubSpot","Slack administration","IT operations","Reporting and automation"]}
+</script>
+<style>
+:root{
+  --ink:#0a1220; --ink-2:#101b2e; --ink-3:#18263d;
+  --paper:#f5f7fa; --card:#ffffff; --line:#e2e8f0; --line-d:rgba(255,255,255,.12);
+  --text:#101827; --muted:#526074; --muted-d:#9fb0c6;
+  --teal:#14b8a6; --teal-d:#0f766e; --mint:#5eead4; --amber:#fbbf24;
+  --radius:18px; --maxw:1120px;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.65;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(var(--maxw),100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:#000;padding:10px 16px;border-radius:8px;z-index:100;font-weight:600}
+.skip:focus{left:12px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* NAV */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(10,18,32,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-color:var(--line-d)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;padding-top:env(safe-area-inset-top)}
+.brand{font-family:var(--mono);font-size:.85rem;color:#fff;display:flex;align-items:center;gap:10px}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0ea5e9);color:var(--ink);font-family:var(--display);font-weight:800;font-size:.95rem}
+.links{display:flex;gap:6px;list-style:none}
+.links a{display:block;padding:8px 14px;border-radius:999px;color:var(--muted-d);font-size:.92rem;font-weight:500;transition:.2s}
+.links a:hover,.links a.on{color:#fff;background:rgba(255,255,255,.08)}
+.burger{display:none;background:none;border:1px solid var(--line-d);color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;transition:.25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;background:var(--ink);color:#fff;padding:clamp(120px,16vh,170px) 0 clamp(64px,9vh,100px);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(600px 420px at 78% 18%,rgba(20,184,166,.30),transparent 70%),
+  radial-gradient(520px 380px at 8% 85%,rgba(14,165,233,.20),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 72%)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,5vw,72px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line-d);border-radius:999px;background:rgba(255,255,255,.05);color:var(--mint);margin-bottom:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7.2vw,5.4rem);line-height:.98;letter-spacing:-.035em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--mint),#38bdf8 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.3;color:#e6edf7;margin:26px 0 14px;max-width:30ch;letter-spacing:-.01em}
+.sub{color:var(--muted-d);max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:.98rem;min-height:48px;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,var(--mint),var(--teal));color:#04201d;box-shadow:0 10px 30px -10px rgba(20,184,166,.7)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(20,184,166,.85)}
+.btn.ghost{border-color:var(--line-d);color:#fff;background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px}
+
+/* profile card */
+.facts{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line-d);border-radius:22px;padding:8px 24px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-d)}
+.fact:last-child{border:0}
+.fact dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d);padding-top:3px}
+.fact dd{text-align:right;font-weight:500;color:#fff;font-size:.96rem}
+
+/* stats */
+.stats{background:var(--ink-2);color:#fff;border-top:1px solid var(--line-d)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 22px;border-left:1px solid var(--line-d)}
+.stat:first-child{border-left:0;padding-left:0}
+.num{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,2.9rem);line-height:1;letter-spacing:-.03em;background:linear-gradient(120deg,#fff,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{color:var(--muted-d);font-size:.9rem;margin-top:8px;line-height:1.4}
+
+/* sections */
+.sec{padding:clamp(72px,10vw,120px) 0}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(32px,5vw,56px);max-width:680px}
+.sec-head .eyebrow{color:var(--teal-d)}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.05;letter-spacing:-.03em}
+.sec-head p{color:var(--muted)}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(10,18,32,.35);border-color:#cbd5e1}
+.shot{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--ink-2),var(--ink-3));padding:18px 18px 0;overflow:hidden}
+.browser{height:100%;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);overflow:hidden;transform:translateY(4px);transition:transform .4s}
+.card:hover .browser{transform:translateY(-4px)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#eef2f6}
+.bar i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+.bar span{margin-left:10px;flex:1;background:#fff;border-radius:6px;font-family:var(--mono);font-size:.62rem;color:#64748b;padding:3px 10px}
+.page{padding:12px}
+.ph{height:22px;border-radius:6px;margin-bottom:10px}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pr b{display:block;aspect-ratio:1;border-radius:6px}
+.page.shotimg{padding:0;height:calc(100% - 32px);overflow:hidden}
+.page.shotimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transform:scale(1.03);transform-origin:top left;border-radius:0;background:#fff}
+.pr img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#f1f5f9}
+.pc{display:flex;gap:8px;margin-bottom:10px}
+.pc u{flex:1;height:14px;border-radius:99px;opacity:.5}
+.shot.a .ph{background:linear-gradient(100deg,#fda4af,#fb7185)}
+.shot.a .pr b{background:#ffe4e6}.shot.a .pc u{background:#fb7185}
+.shot.b .ph{background:linear-gradient(100deg,#a5b4fc,#818cf8)}
+.shot.b .pr b{background:#e0e7ff}.shot.b .pc u{background:#818cf8}
+.shot.c{display:grid;place-items:center;padding:0}
+.shot.c.net{background:radial-gradient(circle at 50% 50%,rgba(20,184,166,.25),transparent 60%),linear-gradient(135deg,var(--ink-2),var(--ink-3))}
+.shot.c.ai{background:radial-gradient(circle at 50% 50%,rgba(251,191,36,.2),transparent 60%),linear-gradient(135deg,var(--ink-2),var(--ink-3))}
+.shot.c svg{width:62%;height:auto}
+.body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#ccfbf1;color:var(--teal-d);border:1px solid #99f6e4}
+.tag.wip{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.tag.ops{background:#e0e7ff;color:#3730a3;border-color:#c7d2fe}
+.tag.inf{background:#e0f2fe;color:#075985;border-color:#bae6fd}
+.card h3{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;line-height:1.15}
+.card p{color:var(--muted);font-size:.97rem}
+.visit{margin-top:auto;padding-top:8px;font-weight:600;color:var(--teal-d);display:inline-flex;gap:8px;align-items:center;font-size:.95rem}
+.visit span{transition:transform .2s}.card:hover .visit span{transform:translate(3px,-3px)}
+
+/* focus */
+.focus{background:#fff;border-block:1px solid var(--line)}
+.focus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.f{padding:28px 24px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);transition:.3s}
+.f:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-4px)}
+.f:hover p{color:var(--muted-d)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--mint),var(--teal));color:#04201d;margin-bottom:20px}
+.ico svg{width:22px;height:22px}
+.f h3{font-family:var(--display);font-size:1.2rem;letter-spacing:-.015em;line-height:1.2;margin-bottom:8px}
+.f p{color:var(--muted);font-size:.94rem;transition:color .3s}
+
+/* timeline */
+.tl{position:relative;max-width:820px;margin-left:0}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--teal),var(--line))}
+.job{position:relative;padding:0 0 38px 52px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--teal)}
+.job.now::before{background:var(--teal);box-shadow:0 0 0 6px rgba(20,184,166,.2)}
+.job .eyebrow{color:var(--teal-d)}
+.job h3{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;margin:4px 0 6px}
+.job p{color:var(--muted);max-width:62ch}
+.note{margin-top:34px;padding-left:52px;color:var(--muted);font-size:.95rem}
+
+/* skills */
+.skills{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.skills::before{content:"";position:absolute;width:560px;height:560px;right:-160px;top:-200px;background:radial-gradient(circle,rgba(20,184,166,.22),transparent 65%)}
+.skills .eyebrow{color:var(--mint)}.skills .sec-head p{color:var(--muted-d)}
+.sk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.sk{padding:26px 22px;border:1px solid var(--line-d);border-radius:var(--radius);background:rgba(255,255,255,.04)}
+.sk h3{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;color:var(--mint);margin-bottom:16px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line-d);font-size:.88rem;color:#e6edf7}
+
+/* certifications */
+.certs{background:#fff;border-block:1px solid var(--line)}
+.cert-feature{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,48px);align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,2vw,22px);margin-bottom:24px}
+.cert-img{position:relative;display:block;aspect-ratio:1149/812;overflow:hidden;border-radius:12px;background:#0b1220;box-shadow:0 24px 40px -24px rgba(10,18,32,.5)}
+.cert-img img{position:absolute;top:0;left:-14.01%;height:100%;width:auto;max-width:none;transition:transform .5s;transform-origin:50% 50%}
+.cert-img:hover img{transform:scale(1.04)}
+.cert-copy{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cert-copy h3{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.025em;line-height:1.1}
+.cert-copy p{color:var(--muted);font-size:.97rem}
+.cm{color:var(--muted);font-size:.9rem}
+.cid{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:#64748b}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.cc:hover{transform:translateY(-5px);box-shadow:0 26px 44px -28px rgba(10,18,32,.35);border-color:#cbd5e1}
+.cc h3{font-family:var(--display);font-size:1.15rem;letter-spacing:-.015em;line-height:1.2}
+.cc .tag{align-self:flex-start}
+.cc:hover .visit span{transform:translate(3px,-3px)}
+
+/* contact */
+.contact{padding:clamp(72px,10vw,120px) 0}
+.cbox{position:relative;overflow:hidden;border-radius:28px;padding:clamp(36px,6vw,72px);background:linear-gradient(135deg,#0f766e,#0a1220 70%);color:#fff;isolation:isolate}
+.cbox::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 90% 0%,#000,transparent 65%);mask-image:radial-gradient(ellipse at 90% 0%,#000,transparent 65%)}
+.cbox h2{max-width:14ch}
+.cbox p{color:#cfe6e3;max-width:54ch;margin:18px 0 30px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;list-style:none}
+.roles li{padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);font-size:.88rem}
+.cbox .btn.pri{background:#fff;color:#0a1220;box-shadow:none}
+
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a:hover{color:var(--teal-d)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.js-off .rv{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .cert-feature{grid-template-columns:1fr}.cert-grid{grid-template-columns:repeat(2,1fr)}
+  .focus-grid,.sk-grid{grid-template-columns:repeat(2,1fr)}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line-d)}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .burger{display:block}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;padding:12px 20px 20px;background:rgba(10,18,32,.97);border-bottom:1px solid var(--line-d);display:none;max-height:calc(100vh - 68px);overflow:auto}
+  .links.open{display:flex}
+  .links a{padding:14px 12px;font-size:1.05rem}
+  .work-grid,.focus-grid,.sk-grid,.cert-grid{grid-template-columns:1fr}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .fact{flex-direction:column;gap:2px}.fact dd{text-align:left}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .hero{padding:96px 0 48px}
+  .hero-grid{grid-template-columns:1.2fr .8fr}
+  .lede{margin:16px 0 10px}.cta{margin-top:20px}
+  h1{font-size:clamp(2.2rem,6vw,3.4rem)}
+  .links{max-height:calc(100vh - 68px)}
+}
+@media (max-width:760px) and (orientation:landscape){.hero-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}
+}
+@media print{.top,.burger,.cta,.skip{display:none}.hero,.skills,.cbox{background:#fff!important;color:#000!important}*{color:#000!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Tom Louise Quiruela, home"><b>TQ</b><span>tquiruela</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="links" id="menu">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#focus">Focus</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status eyebrow"><span class="dot"></span>Open to new roles</div>
+      <h1>Tom Louise <em>Quiruela</em></h1>
+      <p class="lede">I keep small teams running and build the systems, storefronts and reports they rely on.</p>
+      <p class="sub">IT specialist and Shopify developer. Sole IT owner for an 80-person organization, Slack and HubSpot administrator, and the developer behind two live Shopify stores. I work remotely from the Philippines and support US teams.</p>
+      <div class="cta">
+        <a class="btn pri" href="#work">See selected work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn ghost" href="https://github.com/tquiruela" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub profile</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>Based</dt><dd>Philippines, remote</dd></div>
+      <div class="fact"><dt>Supports</dt><dd>US teams, 80 users</dd></div>
+      <div class="fact"><dt>Stack</dt><dd>Shopify · HubSpot · Slack</dd></div>
+      <div class="fact"><dt>Open to</dt><dd>IT lead, Shopify, data, 3PL</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance">
+  <div class="wrap">
+    <div class="stat"><div class="num" data-to="80" data-suffix="">0</div><p>users supported as the only IT owner</p></div>
+    <div class="stat"><div class="num" data-to="2" data-suffix="">0</div><p>live Shopify stores designed and built</p></div>
+    <div class="stat"><div class="num" data-to="4" data-suffix="+">0</div><p>years in hands-on IT since 2022</p></div>
+    <div class="stat"><div class="num" data-to="7" data-suffix="+">0</div><p>years in a large customer-experience operation</p></div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">01 / Work</span><h2>Selected work</h2><p>Live stores, reporting that managers actually read, and the infrastructure underneath.</p></div>
+    <div class="work-grid">
+      <article class="card rv">
+        <div class="shot a" aria-hidden="true"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>muasupply.com</span></div><div class="page shotimg"><img src="img/mua-brands.jpg" width="1471" height="812" alt="" loading="lazy" decoding="async"></div></div></div>
+        <div class="body"><span class="tag">Live store</span><h3>MUA Supply</h3>
+        <p>Shopify storefront I designed and developed, then kept improving: homepage, Shop by Brands and Categories navigation, and theme fixes that hold up on phones and desktops in both orientations.</p>
+        <a class="visit" href="https://muasupply.com" target="_blank" rel="noopener">muasupply.com <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="card rv">
+        <div class="shot b" aria-hidden="true"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>nailsupplyonline.com</span></div><div class="page shotimg"><img src="img/nso-home.jpg" width="1471" height="812" alt="" loading="lazy" decoding="async"></div></div></div>
+        <div class="body"><span class="tag">Live store</span><h3>Nail Supply Online</h3>
+        <p>A second Shopify store for US customers. Work covers search quality, brand and category browsing, sales tax setup for Texas, and a theme built to take future Shopify updates without breaking.</p>
+        <a class="visit" href="https://nailsupplyonline.com" target="_blank" rel="noopener">nailsupplyonline.com <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="card rv">
+        <div class="shot c ops" style="background:linear-gradient(135deg,var(--ink-2),var(--ink-3))" aria-hidden="true">
+          <svg viewBox="0 0 220 120" fill="none"><rect x="14" y="14" width="192" height="92" rx="10" stroke="#2dd4bf" stroke-opacity=".5"/><rect x="28" y="64" width="22" height="30" rx="3" fill="#2dd4bf"/><rect x="60" y="48" width="22" height="46" rx="3" fill="#38bdf8"/><rect x="92" y="56" width="22" height="38" rx="3" fill="#2dd4bf"/><rect x="124" y="32" width="22" height="62" rx="3" fill="#fbbf24"/><path d="M160 80l14-18 14 8 10-24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="body"><span class="tag ops">Operations</span><h3>HubSpot reporting</h3>
+        <p>Recurring month-to-date and end-of-day activity reports by person, a deal dashboard for the annual renewal season, and a monthly export audit. Built so managers read one page instead of pulling data by hand.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="shot c net" aria-hidden="true">
+          <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round"><path d="M110 60L40 30M110 60L40 90M110 60L180 30M110 60L180 90" stroke="#2dd4bf" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 5"/><circle cx="110" cy="60" r="16" fill="#2dd4bf"/><circle cx="40" cy="30" r="9" fill="#38bdf8"/><circle cx="40" cy="90" r="9" fill="#38bdf8"/><circle cx="180" cy="30" r="9" fill="#fbbf24"/><circle cx="180" cy="90" r="9" fill="#fbbf24"/></svg></div>
+        <div class="body"><span class="tag inf">Infrastructure</span><h3>Two-country network routing</h3>
+        <p>Planned and configured VPN routing so an overseas office reaches US services through a US exit point, alongside a US office on its own ISP. Covers hardware choice, cost approval and rollout.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="shot c ai" aria-hidden="true">
+          <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="110" height="34" rx="12" fill="#fbbf24" fill-opacity=".9"/><rect x="80" y="66" width="110" height="34" rx="12" fill="#2dd4bf"/><circle cx="52" cy="37" r="3" fill="#0a1220"/><circle cx="66" cy="37" r="3" fill="#0a1220"/><circle cx="80" cy="37" r="3" fill="#0a1220"/><path d="M100 83h60" stroke="#0a1220" stroke-width="3"/></svg></div>
+        <div class="body"><span class="tag wip">In progress</span><h3>Local AI agent</h3>
+        <p>A private assistant running on Ollama on my own hardware, with its resources kept local. I use it to test how far an on-device agent can take over routine IT and reporting tasks.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="shot c ai" aria-hidden="true">
+          <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="18" width="90" height="84" rx="10" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".3"/><rect x="36" y="30" width="30" height="30" rx="5" fill="#2dd4bf"/><rect x="72" y="30" width="34" height="8" rx="4" fill="#fff" fill-opacity=".5"/><rect x="72" y="46" width="24" height="8" rx="4" fill="#fff" fill-opacity=".3"/><rect x="36" y="68" width="70" height="8" rx="4" fill="#fff" fill-opacity=".25"/><rect x="132" y="38" width="64" height="40" rx="14" fill="#fbbf24"/><path d="M146 78l-6 14 18-10" fill="#fbbf24"/></svg></div>
+        <div class="body"><span class="tag wip">In progress</span><h3>Shopify AI shopping chat</h3>
+        <p>A product concept for an AI chat that helps shoppers find items in a store catalog, planned as a paid Shopify app and piloted on my own store first.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec focus" id="focus">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">02 / Focus</span><h2>What I am good at</h2></div>
+    <div class="focus-grid">
+      <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Run IT alone, well</h3><p>Accounts, devices, onboarding and offboarding, and daily requests for about 80 people, with a written log of every task.</p></div>
+      <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Admin SaaS tools</h3><p>Administer Slack and HubSpot, tidy notification noise, route tickets to the right queue and keep access current as staff change.</p></div>
+      <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div><h3>Build Shopify stores</h3><p>Theme work, collections, navigation, search and tax setup, checked on every screen size before it ships.</p></div>
+      <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Turn data into reports</h3><p>Commission reconciliation across many carriers, call metrics, activity and export audits delivered on a fixed schedule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">03 / Experience</span><h2>Experience</h2></div>
+    <div class="tl">
+      <div class="job now rv"><span class="eyebrow">Current · Remote</span><h3>IT Specialist, 3PL fulfillment</h3><p>Support for a logistics and fulfillment operation: systems, user support and tooling that keep orders moving.</p></div>
+      <div class="job rv"><span class="eyebrow">Since 2022 · Remote</span><h3>IT lead, insurance agency</h3><p>Sole IT person for about 80 users across a US office and an overseas office. Slack and HubSpot admin, phone system, email provisioning, network routing and recurring operational reports.</p></div>
+      <div class="job rv"><span class="eyebrow">Since 2023</span><h3>Shopify developer, independent</h3><p>Design, build and maintenance of two ecommerce stores, from theme to tax setup.</p></div>
+      <div class="job rv"><span class="eyebrow">Almost 8 years</span><h3>IBEX Global</h3><p>Long tenure in a large customer-experience operation before moving fully into IT and ecommerce work.</p></div>
+    </div>
+    <p class="note rv">Full history and references are available on request.</p>
+  </div>
+</section>
+
+<section class="sec skills" id="skills">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">04 / Skills</span><h2>Tools and skills</h2></div>
+    <div class="sk-grid">
+      <div class="sk rv"><h3>ECOMMERCE</h3><ul class="chips"><li>Shopify themes</li><li>Liquid</li><li>Collections and navigation</li><li>Sales tax setup</li><li>Responsive QA</li></ul></div>
+      <div class="sk rv"><h3>BUSINESS SYSTEMS</h3><ul class="chips"><li>HubSpot admin</li><li>HubSpot reports</li><li>Slack admin</li><li>RingCentral</li><li>Google Workspace</li></ul></div>
+      <div class="sk rv"><h3>IT OPERATIONS</h3><ul class="chips"><li>User support</li><li>Onboarding</li><li>VPN and routing</li><li>UniFi</li><li>Email provisioning</li></ul></div>
+      <div class="sk rv"><h3>DATA AND AUTOMATION</h3><ul class="chips"><li>Reporting</li><li>Spreadsheets</li><li>Ollama</li><li>Workflow automation</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec certs" id="certifications">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">05 / Certifications</span><h2>Certified and verifiable</h2><p>Each Coursera credential opens its official verification page. The Black Belt certificate is shown as issued.</p></div>
+    <div class="cert-feature rv">
+      <a class="cert-img" href="img/cert-lssbb.jpg" target="_blank" rel="noopener" aria-label="View the full Certified Lean Six Sigma Black Belt certificate (opens in a new tab)"><img src="img/cert-lssbb.jpg" width="1471" height="812" alt="Certified Lean Six Sigma Black Belt certificate awarded to Tom Louise Quiruela, certificate ID CSS-LSSBB-00032" loading="lazy" decoding="async"></a>
+      <div class="cert-copy"><span class="tag">Featured</span><h3>Certified Lean Six Sigma Black Belt</h3><p class="cm">MSTCONNECT Educational Consultancy · Issued April 2026</p><p>Passed the LSSBB examination, governed by the Council for Six Sigma Certification. I use it to cut waste out of support queues, reporting and handoffs.</p><p class="cid">Certificate ID CSS-LSSBB-00032</p><a class="visit" href="img/cert-lssbb.jpg" target="_blank" rel="noopener">View full certificate <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="cert-grid">
+<article class="cc rv"><span class="tag ">Google</span><h3>Google Project Management</h3><p class="cm">Professional certificate · Issued May 2026</p><p class="cid">ID Y515BQXN6OG5</p><a class="visit" href="https://www.coursera.org/account/accomplishments/specialization/Y515BQXN6OG5" target="_blank" rel="noopener" aria-label="Verify Google Project Management on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+<article class="cc rv"><span class="tag ">Google</span><h3>Foundations of Project Management</h3><p class="cm">Course · Issued May 2026</p><p class="cid">ID 49HBO9F5UA93</p><a class="visit" href="https://www.coursera.org/account/accomplishments/records/49HBO9F5UA93" target="_blank" rel="noopener" aria-label="Verify Foundations of Project Management on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+<article class="cc rv"><span class="tag ">Google</span><h3>Project Initiation: Starting a Successful Project</h3><p class="cm">Course · Issued May 2026</p><p class="cid">ID 3MBPYQE6G7KU</p><a class="visit" href="https://www.coursera.org/account/accomplishments/records/3MBPYQE6G7KU" target="_blank" rel="noopener" aria-label="Verify Project Initiation: Starting a Successful Project on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+<article class="cc rv"><span class="tag ">Google</span><h3>Project Execution: Running the Project</h3><p class="cm">Course · Issued May 2026</p><p class="cid">ID AGX38W5BIFBP</p><a class="visit" href="https://www.coursera.org/account/accomplishments/records/AGX38W5BIFBP" target="_blank" rel="noopener" aria-label="Verify Project Execution: Running the Project on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+<article class="cc rv"><span class="tag ">Google</span><h3>Agile Project Management</h3><p class="cm">Course · Issued May 2026</p><p class="cid">ID S185AI6X6J35</p><a class="visit" href="https://www.coursera.org/account/accomplishments/records/S185AI6X6J35" target="_blank" rel="noopener" aria-label="Verify Agile Project Management on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+<article class="cc rv"><span class="tag ">Google</span><h3>Technical Support Fundamentals</h3><p class="cm">Course · Issued May 2026</p><p class="cid">ID 84UYUSYY46CQ</p><a class="visit" href="https://www.coursera.org/account/accomplishments/records/84UYUSYY46CQ" target="_blank" rel="noopener" aria-label="Verify Technical Support Fundamentals on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+<article class="cc rv"><span class="tag ops">Logical Operations</span><h3>ITIL 4 Foundation</h3><p class="cm">Specialization · Issued May 2026</p><p class="cid">ID Z7208QQN3EA4</p><a class="visit" href="https://www.coursera.org/account/accomplishments/specialization/Z7208QQN3EA4" target="_blank" rel="noopener" aria-label="Verify ITIL 4 Foundation on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+<article class="cc rv"><span class="tag ops">Logical Operations</span><h3>ITIL 4: Core Principles and Components</h3><p class="cm">Course · Issued May 2026</p><p class="cid">ID 3WEHXU23G1YH</p><a class="visit" href="https://www.coursera.org/account/accomplishments/records/3WEHXU23G1YH" target="_blank" rel="noopener" aria-label="Verify ITIL 4: Core Principles and Components on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+<article class="cc rv"><span class="tag ops">Logical Operations</span><h3>ITIL 4: Foundations and Framework</h3><p class="cm">Course · Issued May 2026</p><p class="cid">ID TU0FZ4YL3NR6</p><a class="visit" href="https://www.coursera.org/account/accomplishments/records/TU0FZ4YL3NR6" target="_blank" rel="noopener" aria-label="Verify ITIL 4: Foundations and Framework on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cbox rv">
+      <span class="eyebrow" style="color:var(--mint)">06 / Contact</span>
+      <h2 style="margin-top:12px">Let's talk</h2>
+      <p>I am open to IT leadership, Shopify development, data analyst and 3PL logistics roles. Message me through GitHub or LinkedIn and I will reply with my resume and references.</p>
+      <ul class="roles"><li>IT leadership</li><li>Shopify development</li><li>Data analyst</li><li>3PL logistics</li></ul>
+      <div class="cta" style="margin:0">
+        <a class="btn pri" href="https://github.com/tquiruela" target="_blank" rel="noopener">github.com/tquiruela <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/tl-quiruela/" target="_blank" rel="noopener">LinkedIn profile</a>
+        <a class="btn ghost" href="https://muasupply.com" target="_blank" rel="noopener">See a live store</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Tom Louise Quiruela</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+(function(){
+  var d=document,top=d.getElementById('top'),b=d.querySelector('.burger'),m=d.getElementById('menu');
+  function sc(){top.classList.toggle('solid',window.scrollY>24)}
+  sc();addEventListener('scroll',sc,{passive:true});
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rv=d.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||reduce){rv.forEach(function(e){e.classList.add('in')});d.querySelectorAll('.num').forEach(function(n){n.textContent=n.dataset.to+n.dataset.suffix});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+    var co=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var n=x.target,to=+n.dataset.to,s=n.dataset.suffix,t0=performance.now();
+      (function f(t){var p=Math.min((t-t0)/1200,1),v=Math.round(to*(1-Math.pow(1-p,3)));n.textContent=v+(p===1?s:'');if(p<1)requestAnimationFrame(f)})(t0);co.unobserve(n)})},{threshold:.6});
+    d.querySelectorAll('.num').forEach(function(n){co.observe(n)});
+  }
+  var secs=[].slice.call(d.querySelectorAll('main section[id]')),ls=[].slice.call(m.querySelectorAll('a'));
+  addEventListener('scroll',function(){var y=scrollY+120,cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});ls.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})},{passive:true});
+})();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tom Louise Quiruela · IT Specialist &amp; Shopify Developer</title>
+<meta name="description" content="IT specialist and Shopify developer. Systems administration, HubSpot and Slack administration, Shopify storefronts, reporting and automation.">
+<meta name="theme-color" content="#0a1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tom Louise Quiruela · IT Specialist &amp; Shopify Developer">
+<meta property="og:description" content="I keep small teams running and build the systems, storefronts and reports they rely on.">
+<meta property="og:url" content="https://tquiruela.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tquiruela.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1220'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%232dd4bf'%3ETQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tom Louise Quiruela","jobTitle":"IT Specialist and Shopify Developer","url":"https://tquiruela.github.io/","sameAs":["https://github.com/tquiruela"],"knowsAbout":["Shopify","HubSpot","Slack administration","IT operations","Reporting and automation"]}
 </script>
 <style>
