@@ -329,3 +329,66 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   section.hero .fact { padding-top: 8px; padding-bottom: 8px; }
   section.hero .wc-reel, .wc-reel { margin-top: 18px !important; }
 }
+
+
+/* ===== Mobile polish: Focus accordion, Skills tabs, Contact (portrait phones). Motion = opacity/transform only. ===== */
+:root { --fx-ease: cubic-bezier(.22, .8, .24, 1); }
+@keyframes fx-chip { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 639px) {
+  /* ---- 02 Focus: pillar accordion ---- */
+  #focus { padding-top: 48px !important; padding-bottom: 48px !important; }
+  #focus .sec-head { margin-bottom: 20px !important; }
+  #focus.fx-on .focus-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; }
+  #focus.fx-on .f { position: relative; display: grid !important; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; border-radius: 14px !important; overflow: hidden; }
+  #focus.fx-on .f::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--teal); transform: scaleY(0); transition: transform .32s var(--fx-ease); }
+  #focus.fx-on .f.is-open::before { transform: scaleY(1); }
+  #focus.fx-on .f .ico { grid-column: 1; grid-row: 1; margin: 0 !important; width: 40px !important; height: 40px !important; transition: transform .32s var(--fx-ease); }
+  #focus.fx-on .f.is-open .ico { transform: scale(1.06); }
+  #focus.fx-on .f h3 { grid-column: 2; grid-row: 1; margin: 0 !important; font-size: 1rem !important; }
+  .fx-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; cursor: pointer; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+  .fx-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 8px; }
+  .fx-btn::after { content: ""; flex: 0 0 8px; width: 8px; height: 8px; margin-right: 4px; position: relative; top: -2px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .32s var(--fx-ease), top .32s var(--fx-ease), border-color .2s ease; }
+  .f.is-open .fx-btn::after { top: 2px; transform: rotate(225deg); border-color: var(--teal-d); }
+  #focus.fx-on .fx-panel { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .34s var(--fx-ease), visibility 0s linear .34s; }
+  #focus.fx-on .f.is-open .fx-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .34s var(--fx-ease), visibility 0s; }
+  #focus.fx-on .fx-in { min-height: 0; overflow: hidden; }
+  #focus.fx-on .fx-in p { margin: 0 !important; padding: 4px 2px 8px 52px; font-size: .9rem !important; line-height: 1.55 !important; color: var(--muted); opacity: 0; transform: translateY(-4px); transition: opacity .25s ease, transform .3s var(--fx-ease); }
+  #focus.fx-on .f.is-open .fx-in p { opacity: 1; transform: none; transition-delay: .08s; }
+
+  /* ---- 04 Skills: tabbed toolbox ---- */
+  #skills { padding-top: 48px !important; padding-bottom: 48px !important; }
+  #skills .sec-head { margin-bottom: 18px !important; }
+  #skills.fx-on .sk-tabs, #skills.fx-on .sk-grid { transition: opacity .5s ease, transform .5s var(--fx-ease); }
+  #skills.fx-on .sk-grid { transition-delay: .08s; }
+  #skills.fx-on:not(.fx-seen) .sk-tabs, #skills.fx-on:not(.fx-seen) .sk-grid { opacity: 0; transform: translateY(12px); }
+  #skills.fx-on .sk-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+  .sk-tab { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; background: rgba(255, 255, 255, .04); color: #c9d6e6; font: 600 .66rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+  .sk-tab:active { transform: scale(.97); }
+  .sk-tab:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .sk-tab[aria-selected="true"] { background: rgba(94, 234, 212, .12); border-color: rgba(94, 234, 212, .55); color: var(--mint); }
+  .sk-tab-n { flex: 0 0 auto; min-width: 22px; padding: 1px 6px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: .62rem; letter-spacing: 0; text-align: center; transition: background-color .25s ease; }
+  .sk-tab[aria-selected="true"] .sk-tab-n { background: rgba(94, 234, 212, .22); }
+  #skills.fx-on .sk-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; }
+  #skills.fx-on .sk { grid-area: 1 / 1; padding: 16px 16px 18px !important; visibility: hidden; opacity: 0 !important; transform: translateY(8px) !important; pointer-events: none; transition: opacity .28s ease, transform .32s var(--fx-ease), visibility 0s linear .32s !important; }
+  #skills.fx-on .sk.is-active { visibility: visible; opacity: 1 !important; transform: none !important; pointer-events: auto; transition: opacity .28s ease .04s, transform .32s var(--fx-ease) .04s, visibility 0s !important; }
+  #skills.fx-on .sk h3 { position: absolute !important; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #skills.fx-on .sk.is-active .chips li { animation: fx-chip .34s var(--fx-ease) both; animation-delay: calc(var(--i, 0) * 30ms + 60ms); }
+
+  /* ---- 06 Contact ---- */
+  #contact { padding-top: 48px !important; padding-bottom: 48px !important; }
+  #contact .cbox { padding: 24px 18px !important; }
+  #contact .cbox > p { font-size: .95rem; line-height: 1.55; }
+  #contact .roles { gap: 6px; margin-top: 14px; }
+  #contact .roles li { padding: 5px 11px; font-size: .78rem; }
+  #contact .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  #contact .cta .btn { width: auto; min-height: 52px; padding: 8px 10px; font-size: .84rem; line-height: 1.2; justify-content: center; text-align: center; }
+  #contact .cta .btn:active { transform: scale(.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #focus .fx-panel, #focus .fx-in p, #focus .f::before, #focus .f .ico, .fx-btn::after,
+  #skills .sk, .sk-tab, #skills .sk-tabs, #skills .sk-grid { transition: none !important; }
+  #skills .sk.is-active .chips li { animation: none !important; }
+  #skills.fx-on:not(.fx-seen) .sk-tabs, #skills.fx-on:not(.fx-seen) .sk-grid { opacity: 1 !important; transform: none !important; }
+}
