@@ -382,7 +382,8 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   #contact .roles { gap: 6px; margin-top: 14px; }
   #contact .roles li { padding: 5px 11px; font-size: .78rem; }
   #contact .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-  #contact .cta .btn { width: auto; min-height: 52px; padding: 8px 10px; font-size: .84rem; line-height: 1.2; justify-content: center; text-align: center; }
+  #contact .cta .btn { width: auto; min-height: 52px; padding: 8px 8px; gap: 6px; font-size: .8rem; line-height: 1.2; justify-content: center; text-align: center; }
+  #contact .cta .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
   #contact .cta .btn:active { transform: scale(.97); }
 }
 
