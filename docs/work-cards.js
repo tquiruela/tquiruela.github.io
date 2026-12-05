@@ -507,4 +507,44 @@
     window.addEventListener('load', measure);
     kick();
   })();
+
+  /* ---------- phones: collapsible experience entries (Read more / Show less) ---------- */
+  (function experienceToggles() {
+    var jobs = [].slice.call(document.querySelectorAll('#experience .job'));
+    if (!jobs.length) return;
+    var mq = window.matchMedia('(max-width: 639px)');
+    jobs.forEach(function (job, i) {
+      var p = job.querySelector('p');
+      if (!p) return;
+      if (!p.id) p.id = 'wc-job-' + i;
+      var btn = el('button', 'wc-more-job', 'Read more');
+      btn.type = 'button';
+      btn.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', p.id);
+      p.parentNode.insertBefore(btn, p.nextSibling);
+      job.classList.add('wc-job');
+      job._wcBtn = btn; job._wcP = p;
+      btn.addEventListener('click', function () {
+        var open = job.classList.toggle('wc-open');
+        btn.textContent = open ? 'Show less' : 'Read more';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    function sync() {
+      jobs.forEach(function (job) {
+        var btn = job._wcBtn, p = job._wcP;
+        if (!btn) return;
+        if (!mq.matches) { btn.hidden = true; return; }
+        if (job.classList.contains('wc-open')) { btn.hidden = false; return; }
+        btn.hidden = !(p.scrollHeight > p.clientHeight + 2);   // only offer it when text is actually cut
+      });
+    }
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(sync, 150); });
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+    window.addEventListener('load', sync);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+    sync();
+  })();
 })();
