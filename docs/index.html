@@ -113,6 +113,10 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem)
 .work-grid.three+.work-sub{margin-top:clamp(40px,6vw,72px)}
 .work-sub{font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .work-grid.compact .shot.c{aspect-ratio:21/8}
+.work-grid.compact .card.feature{grid-column:2;grid-row:1/4}
+.work-grid.compact .card.feature .body{flex:0 0 auto}
+.shot.photo{aspect-ratio:auto;flex:1 1 0;min-height:340px;padding:0;background:#0b1220;position:relative}
+.shot.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 @media (min-width:761px) and (max-width:1023px){.work-grid.three{grid-template-columns:repeat(2,1fr)}.work-grid.three>.card:last-child{grid-column:1/-1}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(10,18,32,.35);border-color:#cbd5e1}
@@ -262,6 +266,10 @@ footer a:hover{color:var(--teal-d)}
   .links a.coffee{margin-top:6px;justify-content:center}
   .work-grid,.work-grid.three,.focus-grid,.sk-grid{grid-template-columns:1fr}
   .work-grid.three>.card:last-child{grid-column:auto}
+  .work-grid.compact .card.feature{grid-column:auto;grid-row:auto}
+  .shot.photo{flex:none;min-height:0;aspect-ratio:4/5;max-height:560px}
+  .work-grid.compact .card.feature .body{flex:1 1 auto}
+  .shot.photo img{object-position:50% 35%}
   .slide{flex-basis:88%}.car-btn{width:44px;height:44px}.car-count{display:none}
   .cta .btn{flex:1 1 100%;justify-content:center}
   .fact{flex-direction:column;gap:2px}.fact dd{text-align:left}
@@ -394,9 +402,8 @@ footer a:hover{color:var(--teal-d)}
         <div class="body"><span class="tag wip">Early-stage concept</span><h3>Shopify AI shopping chat</h3>
         <p>An early-stage prototype and product concept for an AI chat that helps shoppers find items in a store catalog, planned as a paid Shopify app and piloted on my own store first.</p></div>
       </article>
-      <article class="card rv">
-        <div class="shot c net" aria-hidden="true">
-          <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="30" width="60" height="60" rx="8" fill="#38bdf8" fill-opacity=".25" stroke="#38bdf8" stroke-width="3"/><path d="M78 22v8M92 22v8M106 22v8M78 90v8M92 90v8M106 90v8M54 46h8M54 60h8M54 74h8M122 46h8M122 60h8M122 74h8" stroke="#38bdf8" stroke-width="3"/><path d="M96 44l-14 18h14l-6 16 18-22H94l6-12z" fill="#fbbf24"/><circle cx="168" cy="40" r="14" fill="#fbbf24"/><path d="M168 14v8M168 58v8M142 40h8M186 40h8M150 22l6 6M180 52l6 6M186 22l-6 6M156 52l-6 6" stroke="#fbbf24" stroke-width="3"/><rect x="146" y="76" width="48" height="26" rx="5" fill="#2dd4bf" fill-opacity=".4" stroke="#2dd4bf" stroke-width="3"/></svg></div>
+      <article class="card feature rv">
+        <div class="shot photo"><img src="img/6098359901533968329.jpg" width="960" height="1280" alt="Wall-mounted hybrid solar inverter, control box and 51.2 V battery behind a clear, hinged acrylic splash guard with stainless standoffs" loading="lazy" decoding="async"></div>
         <div class="body"><span class="tag eng">Engineering</span><h3>Hardware, embedded and hybrid solar systems</h3>
         <p>Designed a ventilated, hinged acrylic splash guard with stainless standoffs for a 6 kW Deye hybrid solar inverter and 51.2 V battery bank, alongside multimeter circuit diagnostics and microcontroller prototyping with Arduino, ESP32-S3 and Raspberry Pi.</p></div>
       </article>
