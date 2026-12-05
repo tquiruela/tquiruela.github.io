@@ -278,6 +278,9 @@ footer a:hover{color:var(--teal-d)}
 }
 @media print{.top,.burger,.cta,.skip{display:none}.hero,.skills,.cbox{background:#fff!important;color:#000!important}*{color:#000!important}}
 .page.shotimg.scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.card .hl{margin:10px 0 0;padding-left:1.1em;color:var(--muted);font-size:.92rem;line-height:1.5}
+.card .hl li{margin:0 0 5px}
+.card p.stack{margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;color:var(--muted)}
 .page.shotimg.scroll picture{display:block}
 .page.shotimg.scroll img{height:auto;object-fit:initial;transform:none;width:100%;background:#fff}
 .shot:has(.scroll)::after{content:"Scroll to explore";position:absolute;right:28px;bottom:10px;font:500 .62rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(10,18,32,.85);color:var(--mint);border-radius:99px;padding:6px 10px;pointer-events:none}
@@ -387,10 +390,17 @@ footer a:hover{color:var(--teal-d)}
         <p>Tier 2 technical troubleshooting and SOP documentation across Infoplus WMS, ShipStation, Shopify and Tray.io to resolve inventory and order sync issues.</p></div>
       </article>
       <article class="card rv">
-        <div class="shot c ai" aria-hidden="true">
-          <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="110" height="34" rx="12" fill="#fbbf24" fill-opacity=".9"/><rect x="80" y="66" width="110" height="34" rx="12" fill="#2dd4bf"/><circle cx="52" cy="37" r="3" fill="#0a1220"/><circle cx="66" cy="37" r="3" fill="#0a1220"/><circle cx="80" cy="37" r="3" fill="#0a1220"/><path d="M100 83h60" stroke="#0a1220" stroke-width="3"/></svg></div>
-        <div class="body"><span class="tag ops">Active tooling</span><h3>Local AI agent</h3>
-        <p>A private assistant running Ollama with Open WebUI on local hardware, with its resources kept on-device. I use it for log analysis and internal workflows, and to test how far an on-device agent can take over routine IT and reporting tasks.</p></div>
+        <div class="shot"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>localhost:8765</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable screenshots of the Local AI IT-Support Agent chat page in local mode and online mode"><img src="img/1796480868992_image.png" width="801" height="836" alt="Local AI IT-Support Agent chat page in Local (private) mode, running on the GPU" loading="lazy" decoding="async"><img src="img/1796480875432_image.png" width="802" height="838" alt="The same chat page in Online (fast) mode, using a hosted model for non-sensitive questions" loading="lazy" decoding="async"></div></div></div>
+        <div class="body"><span class="tag ops">Active tooling</span><h3>Local AI IT-Support Agent</h3>
+        <p>A private AI assistant on my Windows laptop that answers from my own docs, diagnoses PC problems and applies fixes, only after I click Allow.</p>
+        <ul class="hl">
+          <li>Local LLM (Ollama, gemma4) with RAG over my docs, plus an optional online mode for non-sensitive questions</li>
+          <li>7 PC diagnostics and 7 fixes (DNS, IP, print queue, network stack, DISM/SFC) behind an Allow/Deny approval</li>
+          <li>Answer time cut from about 44 s to 15 s: iGPU, no hidden "thinking", streaming, smarter retrieval</li>
+          <li>Tested on a 20-question set, including trick and honesty questions</li>
+        </ul>
+        <p class="stack">Python · Ollama · RAG · AI Agents · PowerShell · Windows</p>
+        <a class="visit" href="https://github.com/tquiruela/local-ai-it-agent" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
       </article>
       <article class="card rv">
         <div class="shot c ai" aria-hidden="true">
