@@ -296,3 +296,25 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   .wc-more-job:focus-visible { outline: 3px solid var(--teal, #14b8a6); outline-offset: 3px; border-radius: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .wc-more-job::after { transition: none; } }
+
+
+/* ===== Compact pass: Focus, Skills, Certifications; certificates in the Works preview strip ===== */
+.focus-grid{gap:12px !important}
+.f{padding:18px 18px 16px !important}
+.f .ico{width:36px !important;height:36px !important;margin-bottom:10px !important}
+.f .ico svg{width:18px;height:18px}
+.f h3{font-size:1rem !important;margin:0 0 4px !important}
+.f p{font-size:.88rem !important;line-height:1.5 !important}
+.sk-grid{gap:12px !important}
+.sk{padding:16px 18px !important}
+.sk h3{font-size:.76rem !important;margin-bottom:8px !important}
+.sk .chips{gap:6px !important;margin:0 !important}
+.sk .chips li{padding:3px 9px !important;font-size:.76rem !important}
+#certifications .car-head{margin-bottom:14px}
+#certifications .slide .body{padding:14px 16px 16px !important;gap:6px !important}
+#certifications .slide h3{font-size:1rem !important;line-height:1.3 !important}
+#certifications .slide p{font-size:.86rem !important;line-height:1.45 !important}
+#certifications .slide .cm{font-size:.8rem !important}
+#certifications .slide .cid{font-size:.74rem !important}
+.wc-card-cert .wc-card-m{display:flex;align-items:center;justify-content:center;padding:10px;background:var(--ink-2)}
+.wc-card-cert .wc-card-m img{width:100%;height:auto;max-height:100%;object-fit:contain;display:block}
