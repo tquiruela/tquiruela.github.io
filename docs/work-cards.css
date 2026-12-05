@@ -460,3 +460,6 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   .cr > *, .cr-subs, .cr-toggle::after, .cr-btn, .cr-v { transition: none !important; }
   #certifications.cr-on:not(.cr-seen) .cr > * { opacity: 1 !important; transform: none !important; }
 }
+
+/* Experience chips: collapsed on phones until the role is opened */
+@media (max-width:639px){#experience .wc-job:not(.wc-open) .stack{display:none}#experience .wc-job.wc-open .stack{margin-top:10px}}
