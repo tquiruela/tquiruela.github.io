@@ -387,4 +387,124 @@
       dy = 0;
     }, { passive: true });
   }
+
+  /* ---------- home reel: moving preview cards (auto-move, swipe, arrows, tap) ---------- */
+  (function buildReel() {
+    var hero = document.querySelector('section.hero');
+    if (!hero || !order.length) return;
+    var after = hero.querySelector('.hero-grid') || hero.lastElementChild;
+    var reel = el('div', 'wrap wc-reel');
+    reel.setAttribute('role', 'region');
+    reel.setAttribute('aria-label', 'Selected work preview');
+
+    var head = el('div', 'wc-reel-head');
+    head.appendChild(el('span', 'eyebrow', 'Selected work'));
+    var btns = el('div', 'wc-reel-btns');
+    function arrow(dir) {
+      var b = el('button', 'wc-arrow');
+      b.type = 'button';
+      b.setAttribute('aria-label', dir < 0 ? 'Previous projects' : 'Next projects');
+      var s = document.createElementNS(SVGNS, 'svg');
+      s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor');
+      s.setAttribute('stroke-width', '2.4'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+      var p = document.createElementNS(SVGNS, 'path');
+      p.setAttribute('d', dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7');
+      s.appendChild(p); b.appendChild(s);
+      b.addEventListener('click', function () { nudge(dir); });
+      return b;
+    }
+    btns.appendChild(arrow(-1)); btns.appendChild(arrow(1));
+    head.appendChild(btns);
+    reel.appendChild(head);
+
+    var track = el('div', 'wc-reel-track');
+    function card(it, dup) {
+      var b = el('button', 'wc-card');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Open project: ' + it.title);
+      if (dup) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+      var m = el('span', 'wc-card-m');
+      if (it.media.length) m.appendChild(cloneMedia(it.media[0]));
+      else if (it.svg) { m.className = 'wc-card-m s'; m.appendChild(it.svg.cloneNode(true)); }
+      b.appendChild(m);
+      var t = el('span', 'wc-card-b');
+      t.appendChild(el('span', 'wc-card-tag', it.tag));
+      t.appendChild(el('span', 'wc-card-t', it.title));
+      b.appendChild(t);
+      b.addEventListener('click', function () { openSheet(it, b); });
+      return b;
+    }
+    // three identical sets so the strip can loop seamlessly in both directions
+    for (var c = 0; c < 3; c++) order.forEach(function (it) { track.appendChild(card(it, c !== 1)); });
+    reel.appendChild(track);
+    after.parentNode.insertBefore(reel, after.nextSibling);
+
+    var n = order.length, W = 0, pos = 0, lastSet = -1, auto = true, hover = false, visible = true, resumeT = 0, raf = 0, last = 0;
+    var SPEED = 32; // px per second
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function measure() {
+      var kids = track.children;
+      if (kids.length < n * 2) return;
+      var w = kids[n].offsetLeft - kids[0].offsetLeft;
+      if (!w) return;
+      var first = !W;
+      W = w;
+      if (first) { pos = W; track.scrollLeft = pos; lastSet = track.scrollLeft; }
+    }
+    function pause(ms) {
+      auto = false; clearTimeout(resumeT);
+      resumeT = setTimeout(function () { auto = true; kick(); }, ms || 2500);
+    }
+    function nudge(dir) {
+      var kid = track.children[0], step = kid.offsetWidth + 12;
+      var by = Math.max(step, Math.floor((track.clientWidth - step) / step) * step);
+      track.scrollBy({ left: dir * by, behavior: reduce() ? 'auto' : 'smooth' });
+      pause(4000);
+    }
+    function tick(ts) {
+      raf = 0;
+      if (!visible) { last = 0; return; }
+      if (!last) last = ts;
+      var dt = Math.min(64, ts - last); last = ts;
+      var locked = document.documentElement.classList.contains('wc-lock');
+      if (auto && !hover && !locked && !reduce() && !document.hidden && W) {
+        pos += SPEED * dt / 1000;
+        if (pos >= W * 2) pos -= W;
+        track.scrollLeft = pos;
+        lastSet = track.scrollLeft;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function kick() { if (!raf && visible) { last = 0; raf = requestAnimationFrame(tick); } }
+
+    track.addEventListener('scroll', function () {
+      if (!W) return;
+      var x = track.scrollLeft;
+      if (Math.abs(x - lastSet) < 1.5) return;       // our own movement
+      if (x < W * 0.5) { x += W; track.scrollLeft = x; }   // user scrolled: keep looping
+      else if (x >= W * 2.5) { x -= W; track.scrollLeft = x; }
+      pos = x; lastSet = x;
+      pause(2200);
+    }, { passive: true });
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+      track.addEventListener(ev, function () { pause(5000); }, { passive: true });
+    });
+    ['touchend', 'pointerup', 'pointercancel'].forEach(function (ev) {
+      track.addEventListener(ev, function () { pause(2200); }, { passive: true });
+    });
+    track.addEventListener('keydown', function () { pause(5000); });
+    if (fine) {
+      reel.addEventListener('mouseenter', function () { hover = true; });
+      reel.addEventListener('mouseleave', function () { hover = false; });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }, { threshold: 0.1 }).observe(reel);
+    }
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var was = W; W = 0; measure(); if (!W) W = was; }, 150); });
+    measure();
+    window.addEventListener('load', measure);
+    kick();
+  })();
 })();
