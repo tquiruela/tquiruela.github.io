@@ -272,3 +272,27 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   section.stats .skl::-webkit-scrollbar { display: none; }
   section.stats .skl li { flex: none; white-space: nowrap; }
 }
+
+/* ---------- phones: collapsible experience entries ---------- */
+.wc-more-job { display: none; }
+@media (max-width: 639px) {
+  #experience .job { padding-left: 44px; padding-bottom: 20px; }
+  #experience .job h3 { font-size: 1.12rem; line-height: 1.3; margin: 2px 0 4px; }
+  #experience .job p { font-size: .93rem; line-height: 1.55; }
+  #experience .wc-job:not(.wc-open) > p {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .wc-more-job {
+    appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px; margin: 2px 0 0; padding: 0; background: none; border: 0; cursor: pointer;
+    font: 600 .88rem/1 var(--body, system-ui, sans-serif); color: var(--teal-d, #0f766e); -webkit-tap-highlight-color: transparent;
+  }
+  .wc-more-job[hidden] { display: none; }
+  .wc-more-job::after {
+    content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); transition: transform .25s;
+  }
+  .wc-job.wc-open .wc-more-job::after { margin-top: 3px; transform: rotate(-135deg); }
+  .wc-more-job:focus-visible { outline: 3px solid var(--teal, #14b8a6); outline-offset: 3px; border-radius: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .wc-more-job::after { transition: none; } }
