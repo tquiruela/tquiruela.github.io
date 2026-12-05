@@ -478,3 +478,18 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
 #contact .cbox .btn:active{transform:translateY(0)}
 #contact .cbox .btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#contact .cbox .btn{transition:none}#contact .cbox .btn:hover{transform:none}}
+
+/* v13: certificate summary + contact row polish */
+.cr-sum{display:none}
+@media (min-width:820px){
+  .cr-feat{grid-template-columns:260px minmax(0,1fr) auto}
+  .cr-sum{display:grid;gap:18px;align-self:stretch;align-content:center;padding-left:32px;margin-left:8px;border-left:1px solid rgba(255,255,255,.14);min-width:210px}
+  .cr-sum-i{display:grid;gap:2px}
+  .cr-sum-i .num{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--mint);font-variant-numeric:tabular-nums}
+  .cr-sum-l{font-size:.78rem;line-height:1.35;color:var(--muted-d,#9fb0c3)}
+  .cr-sum-i:first-child .num{font-size:2.6rem}
+}
+@media (min-width:900px){
+  #contact .cbox .cta{gap:10px}
+  #contact .cbox .cta .btn{padding-left:18px;padding-right:18px}
+}
