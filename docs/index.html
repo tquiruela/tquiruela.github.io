@@ -109,15 +109,15 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem)
 
 /* work */
 .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.work-grid.three{grid-template-columns:repeat(3,1fr)}
-.work-grid.three+.work-sub{margin-top:clamp(40px,6vw,72px)}
+.work-grid.pair+.work-sub{margin-top:clamp(40px,6vw,72px)}
 .work-sub{font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .work-grid.compact .shot.c{aspect-ratio:21/8}
 .work-grid.compact .card.feature{grid-column:2;grid-row:1/4}
 .work-grid.compact .card.feature .body{flex:0 0 auto}
+.shot.sx{padding:0;background:#fff}
+.shot.sx img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .shot.photo{aspect-ratio:auto;flex:1 1 0;min-height:340px;padding:0;background:#0b1220;position:relative}
 .shot.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-@media (min-width:761px) and (max-width:1023px){.work-grid.three{grid-template-columns:repeat(2,1fr)}.work-grid.three>.card:last-child{grid-column:1/-1}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(10,18,32,.35);border-color:#cbd5e1}
 .shot{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--ink-2),var(--ink-3));padding:18px 18px 0;overflow:hidden}
@@ -264,8 +264,7 @@ footer a:hover{color:var(--teal-d)}
   .links a{padding:14px 12px;font-size:1.05rem}
   .links{align-items:stretch;gap:0}
   .links a.coffee{margin-top:6px;justify-content:center}
-  .work-grid,.work-grid.three,.focus-grid,.sk-grid{grid-template-columns:1fr}
-  .work-grid.three>.card:last-child{grid-column:auto}
+  .work-grid,.focus-grid,.sk-grid{grid-template-columns:1fr}
   .work-grid.compact .card.feature{grid-column:auto;grid-row:auto}
   .shot.photo{flex:none;min-height:0;aspect-ratio:4/5;max-height:560px}
   .work-grid.compact .card.feature .body{flex:1 1 auto}
@@ -351,7 +350,7 @@ footer a:hover{color:var(--teal-d)}
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">01 / Work</span><h2>Selected work</h2><p>Live stores and reporting that managers actually read, plus the systems, engineering and prototypes behind them.</p></div>
     <h3 class="work-sub rv">Live stores and reporting</h3>
-    <div class="work-grid three">
+    <div class="work-grid pair">
       <article class="card rv">
         <div class="shot a"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>muasupply.com</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable preview of the MUA Supply homepage"><picture><source media="(max-width:760px)" srcset="img/mua-mobile.jpg"><img src="img/mua-desktop.jpg" width="1440" height="4200" alt="Homepage of muasupply.com" loading="lazy" decoding="async"></picture></div></div></div>
         <div class="body"><span class="tag">Live store</span><h3>MUA Supply</h3>
@@ -363,6 +362,11 @@ footer a:hover{color:var(--teal-d)}
         <div class="body"><span class="tag">Live store</span><h3>Nail Supply Online</h3>
         <p>A second Shopify store for US customers. Work covers search quality, brand and category browsing, sales tax setup for Texas, and a theme built to take future Shopify updates without breaking.</p>
         <a class="visit" href="https://nailsupplyonline.com" target="_blank" rel="noopener noreferrer">nailsupplyonline.com <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="card rv">
+        <div class="shot sx"><img src="img/1796479343041_image.png" width="1077" height="725" alt="Predictive search dropdown on a Shopify store showing recent searches, a seasonal Christmas shortcut, ideas by occasion, brand logos and color swatches" loading="lazy" decoding="async"></div>
+        <div class="body"><span class="tag">Shopify / Theme UI</span><h3>Custom predictive search</h3>
+        <p>Built a native in-theme predictive search dropdown with recent searches, seasonal and occasion quick-filters, brand logo browsing, and color swatches. It delivers what is typically sold as a paid Shopify app, without third-party app costs or external script bloat.</p></div>
       </article>
       <article class="card rv">
         <div class="shot"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>HubSpot dashboard</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable preview of a HubSpot dashboard with company data blurred"><img src="img/dashboard-blurred.webp" width="1241" height="2721" alt="HubSpot dashboard with bar charts and tables, blurred so no company data is readable" loading="lazy" decoding="async"></div></div></div>
