@@ -493,3 +493,36 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   #contact .cbox .cta{gap:10px}
   #contact .cbox .cta .btn{padding-left:18px;padding-right:18px}
 }
+
+/* ===== v15 motion layer ===== */
+@keyframes mo-rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+/* hero entrance: runs from CSS alone (class set in <head>), so it never waits for JS */
+html.mo-hero .hero-grid > div:first-child > *{animation:mo-rise .75s var(--fx-ease) both}
+html.mo-hero .hero-grid > div:first-child > :nth-child(2){animation-delay:.09s}
+html.mo-hero .hero-grid > div:first-child > :nth-child(3){animation-delay:.19s}
+html.mo-hero .hero-grid > div:first-child > :nth-child(4){animation-delay:.27s}
+html.mo-hero .hero-grid > div:first-child > :nth-child(5){animation-delay:.36s}
+html.mo-hero .hero-grid > .facts{animation:mo-rise .85s var(--fx-ease) .3s both}
+/* section heading stagger (inside the existing .rv reveal) */
+html.mo .sec-head.rv > *{opacity:0;transform:translate3d(0,14px,0);transition:opacity .6s var(--fx-ease),transform .6s var(--fx-ease)}
+html.mo .sec-head.rv.in > *{opacity:1;transform:none}
+html.mo .sec-head.rv > :nth-child(2){transition-delay:.09s}
+html.mo .sec-head.rv > :nth-child(3){transition-delay:.18s}
+/* scroll progress */
+.mo-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
+.mo-progress > span{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--mint),var(--teal));box-shadow:0 0 10px rgba(45,212,191,.55);will-change:transform}
+/* experience timeline draws as you scroll; dots light up when reached */
+html.mo-tl #experience .tl::before{transform:scaleY(var(--tl-p,0));transform-origin:50% 0;transition:transform .18s linear}
+html.mo-tl #experience .job::before{scale:.5;opacity:.35;transition:scale .55s var(--fx-ease),opacity .55s ease}
+html.mo-tl #experience .job.mo-reached::before{scale:1;opacity:1}
+/* magnetic buttons + reel tilt (mouse) */
+.mo-mag-out{transition:translate .4s var(--fx-ease),transform .22s var(--fx-ease),box-shadow .22s var(--fx-ease),background-color .22s ease,border-color .22s ease,color .22s ease !important}
+.mo-tilt-out{transition:rotate .4s var(--fx-ease),scale .4s var(--fx-ease),transform .25s var(--fx-ease),border-color .25s,background .25s !important}
+@media (hover:hover) and (pointer:fine){html.mo .wc-reel-track{perspective:900px}}
+/* tap feedback (touch) */
+.mo-press{scale:.965}
+.wc-card.mo-press{scale:.97}
+@media (prefers-reduced-motion:reduce){
+  html.mo-hero .hero-grid > div:first-child > *,html.mo-hero .hero-grid > .facts{animation:none}
+  .mo-progress{display:none}
+}
