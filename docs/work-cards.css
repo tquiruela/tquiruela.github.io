@@ -180,3 +180,18 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   .wc-tile, .wc-tile.wc-seen { opacity: 1; transform: none; transition: none; }
   .wc-hint i::after, .wc-scrollhint { animation: none; }
 }
+
+/* ---------- compact 2-column tiles on phones ---------- */
+@media (max-width: 639px) {
+  .wc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wc-tile { border-radius: 14px; }
+  .wc-m { aspect-ratio: 4 / 3; }
+  .wc-hint { bottom: 7px; gap: 6px; padding: 5px 9px 5px 8px; font-size: 10.5px; }
+  .wc-hint i { width: 6px; height: 6px; }
+  .wc-hint i::after { inset: -4px; border-width: 1.5px; }
+  .wc-b { gap: 5px; padding: 9px 10px 12px; }
+  .wc-chip { max-width: 100%; box-sizing: border-box; padding: 3px 7px; font-size: 9px; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wc-t { font-size: 14px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .wc-s { display: none; }
+  .wc-more-wrap { margin-top: 16px; }
+}
