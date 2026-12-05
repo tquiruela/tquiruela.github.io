@@ -274,6 +274,8 @@ footer a:hover{color:var(--teal-d)}
 .page.shotimg.scroll img{height:auto;object-fit:initial;transform:none;width:100%;background:#fff}
 .shot:has(.scroll)::after{content:"Scroll to explore";position:absolute;right:28px;bottom:10px;font:500 .62rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(10,18,32,.85);color:var(--mint);border-radius:99px;padding:6px 10px;pointer-events:none}
 @media (max-width:760px) and (orientation:portrait){.shot:has(.scroll){aspect-ratio:1/1.1}}
+.tag.log{background:#ffe4e6;color:#9f1239;border-color:#fecdd3}
+.tag.eng{background:#ede9fe;color:#5b21b6;border-color:#ddd6fe}
 </style>
 </head>
 <body>
@@ -313,7 +315,7 @@ footer a:hover{color:var(--teal-d)}
     <dl class="facts">
       <div class="fact"><dt>Based</dt><dd>Philippines, remote</dd></div>
       <div class="fact"><dt>Supports</dt><dd>US teams, 80 users</dd></div>
-      <div class="fact"><dt>Stack</dt><dd>Shopify&nbsp;· HubSpot&nbsp;· Slack&nbsp;· Action1&nbsp;RMM&nbsp;· ShipStation&nbsp;· Infoplus&nbsp;WMS&nbsp;· ClickUp&nbsp;· Tray.io</dd></div>
+      <div class="fact"><dt>Stack</dt><dd>Shopify&nbsp;· HubSpot&nbsp;· ServiceNow&nbsp;· Action1&nbsp;RMM&nbsp;· Infoplus&nbsp;WMS&nbsp;· ShipStation&nbsp;· Slack&nbsp;· Tray.io</dd></div>
       <div class="fact"><dt>Open to</dt><dd>IT lead, Shopify, data, 3PL</dd></div>
     </dl>
   </div>
@@ -321,10 +323,10 @@ footer a:hover{color:var(--teal-d)}
 
 <section class="stats" aria-label="At a glance">
   <div class="wrap">
-    <div class="stat"><div class="num" data-to="14" data-suffix="+">0</div><p>years working professionally, since 2012</p></div>
-    <div class="stat"><div class="numtxt">Top skills</div><ul class="skl"><li>Shopify</li><li>HubSpot</li><li>Slack admin</li><li>Action1 RMM</li><li>ShipStation</li><li>Infoplus WMS</li><li>ClickUp</li><li>Tray.io</li></ul></div>
-    <div class="stat"><div class="num" data-to="10" data-suffix="">0</div><p>certifications, including Lean Six Sigma Black Belt and ITIL 4</p></div>
-    <div class="stat"><div class="num" data-to="100" data-suffix="%">0</div><p>remote delivery, supporting US teams from the Philippines</p></div>
+    <div class="stat"><div class="num" data-to="14" data-suffix="+">14+</div><p>years working professionally, since 2012</p></div>
+    <div class="stat"><div class="numtxt">Top skills</div><ul class="skl"><li>Shopify</li><li>HubSpot</li><li>ServiceNow</li><li>Slack admin</li><li>Action1 RMM</li><li>ShipStation</li><li>Infoplus WMS</li><li>Tray.io</li></ul></div>
+    <div class="stat"><div class="num" data-to="10" data-suffix="">10</div><p>certifications, including Lean Six Sigma Black Belt and ITIL 4</p></div>
+    <div class="stat"><div class="num" data-to="100" data-suffix="%">100%</div><p>remote delivery, supporting US teams from the Philippines</p></div>
   </div>
 </section>
 
@@ -335,7 +337,7 @@ footer a:hover{color:var(--teal-d)}
       <article class="card rv">
         <div class="shot a"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>muasupply.com</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable preview of the MUA Supply homepage"><picture><source media="(max-width:760px)" srcset="img/mua-mobile.jpg"><img src="img/mua-desktop.jpg" width="1440" height="4200" alt="Homepage of muasupply.com" loading="lazy" decoding="async"></picture></div></div></div>
         <div class="body"><span class="tag">Live store</span><h3>MUA Supply</h3>
-        <p>Shopify storefront I designed and developed, then kept improving: homepage, Shop by Brands and Categories navigation, and theme fixes that hold up on phones and desktops in both orientations.</p>
+        <p>Shopify storefront I designed and developed, then kept improving: a responsive homepage and Shop by Brands and Categories navigation, catalog and variant structuring, and Liquid theme debugging, including diagnosing and removing a broken external script in theme.liquid that bottlenecked the theme editor. It holds up on phones and desktops in both orientations.</p>
         <a class="visit" href="https://muasupply.com" target="_blank" rel="noopener">muasupply.com <span aria-hidden="true">↗</span></a></div>
       </article>
       <article class="card rv">
@@ -353,19 +355,37 @@ footer a:hover{color:var(--teal-d)}
         <div class="shot c net" aria-hidden="true">
           <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round"><path d="M110 60L40 30M110 60L40 90M110 60L180 30M110 60L180 90" stroke="#2dd4bf" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 5"/><circle cx="110" cy="60" r="16" fill="#2dd4bf"/><circle cx="40" cy="30" r="9" fill="#38bdf8"/><circle cx="40" cy="90" r="9" fill="#38bdf8"/><circle cx="180" cy="30" r="9" fill="#fbbf24"/><circle cx="180" cy="90" r="9" fill="#fbbf24"/></svg></div>
         <div class="body"><span class="tag inf">Infrastructure</span><h3>Two-country network routing</h3>
-        <p>Planned and configured VPN routing so an overseas office reaches US services through a US exit point, alongside a US office on its own ISP. Covers hardware choice, cost approval and rollout.</p></div>
+        <p>Evaluated and configured DrayTek routers and a dedicated US cloud exit point so an overseas office reaches US services reliably, alongside a US office on its own ISP. Covers hardware choice, cost approval and rollout.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="shot c net" aria-hidden="true">
+          <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="34" width="46" height="52" rx="9" fill="#38bdf8"/><rect x="24" y="42" width="30" height="20" rx="5" fill="#fff" fill-opacity=".85"/><circle cx="39" cy="74" r="3.5" fill="#0a1220"/><path d="M72 60h30" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="4 5"/><path d="M104 52l10 8-10 8" stroke="#2dd4bf" stroke-width="3"/><rect x="126" y="22" width="78" height="20" rx="8" fill="#fbbf24"/><rect x="126" y="50" width="78" height="20" rx="8" fill="#2dd4bf"/><rect x="126" y="78" width="78" height="20" rx="8" fill="#fff" fill-opacity=".35"/></svg></div>
+        <div class="body"><span class="tag ops">Operations / Integration</span><h3>Webhook and Slack automation</h3>
+        <p>Built an automated SMS-to-Slack alert pipeline using Pabbly Connect webhooks and phone-number routing filters, so incoming messages route automatically to the right channels.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="shot c ai" aria-hidden="true">
+          <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 44l40-18 40 18v42l-40 18-40-18z" fill="#2dd4bf" fill-opacity=".2" stroke="#2dd4bf" stroke-width="3"/><path d="M70 44l40 18 40-18M110 62v42" stroke="#2dd4bf" stroke-width="3"/><path d="M178 38a30 30 0 0 1 14 22M42 82a30 30 0 0 1-14-22" stroke="#fbbf24" stroke-width="3.5"/><path d="M192 50v10h-10M28 70V60h10" stroke="#fbbf24" stroke-width="3.5"/></svg></div>
+        <div class="body"><span class="tag log">Logistics / Systems</span><h3>3PL and ecommerce sync troubleshooting</h3>
+        <p>Tier 2 technical troubleshooting and SOP documentation across Infoplus WMS, ShipStation, Shopify and Tray.io to resolve inventory and order sync issues.</p></div>
       </article>
       <article class="card rv">
         <div class="shot c ai" aria-hidden="true">
           <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="110" height="34" rx="12" fill="#fbbf24" fill-opacity=".9"/><rect x="80" y="66" width="110" height="34" rx="12" fill="#2dd4bf"/><circle cx="52" cy="37" r="3" fill="#0a1220"/><circle cx="66" cy="37" r="3" fill="#0a1220"/><circle cx="80" cy="37" r="3" fill="#0a1220"/><path d="M100 83h60" stroke="#0a1220" stroke-width="3"/></svg></div>
-        <div class="body"><span class="tag wip">In progress</span><h3>Local AI agent</h3>
-        <p>A private assistant running on Ollama on my own hardware, with its resources kept local. I use it to test how far an on-device agent can take over routine IT and reporting tasks.</p></div>
+        <div class="body"><span class="tag ops">Active tooling</span><h3>Local AI agent</h3>
+        <p>A private assistant running Ollama with Open WebUI on local hardware, with its resources kept on-device. I use it for log analysis and internal workflows, and to test how far an on-device agent can take over routine IT and reporting tasks.</p></div>
       </article>
       <article class="card rv">
         <div class="shot c ai" aria-hidden="true">
           <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="18" width="90" height="84" rx="10" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".3"/><rect x="36" y="30" width="30" height="30" rx="5" fill="#2dd4bf"/><rect x="72" y="30" width="34" height="8" rx="4" fill="#fff" fill-opacity=".5"/><rect x="72" y="46" width="24" height="8" rx="4" fill="#fff" fill-opacity=".3"/><rect x="36" y="68" width="70" height="8" rx="4" fill="#fff" fill-opacity=".25"/><rect x="132" y="38" width="64" height="40" rx="14" fill="#fbbf24"/><path d="M146 78l-6 14 18-10" fill="#fbbf24"/></svg></div>
-        <div class="body"><span class="tag wip">In progress</span><h3>Shopify AI shopping chat</h3>
-        <p>A product concept for an AI chat that helps shoppers find items in a store catalog, planned as a paid Shopify app and piloted on my own store first.</p></div>
+        <div class="body"><span class="tag wip">Early-stage concept</span><h3>Shopify AI shopping chat</h3>
+        <p>An early-stage prototype and product concept for an AI chat that helps shoppers find items in a store catalog, planned as a paid Shopify app and piloted on my own store first.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="shot c net" aria-hidden="true">
+          <svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="30" width="60" height="60" rx="8" fill="#38bdf8" fill-opacity=".25" stroke="#38bdf8" stroke-width="3"/><path d="M78 22v8M92 22v8M106 22v8M78 90v8M92 90v8M106 90v8M54 46h8M54 60h8M54 74h8M122 46h8M122 60h8M122 74h8" stroke="#38bdf8" stroke-width="3"/><path d="M96 44l-14 18h14l-6 16 18-22H94l6-12z" fill="#fbbf24"/><circle cx="168" cy="40" r="14" fill="#fbbf24"/><path d="M168 14v8M168 58v8M142 40h8M186 40h8M150 22l6 6M180 52l6 6M186 22l-6 6M156 52l-6 6" stroke="#fbbf24" stroke-width="3"/><rect x="146" y="76" width="48" height="26" rx="5" fill="#2dd4bf" fill-opacity=".4" stroke="#2dd4bf" stroke-width="3"/></svg></div>
+        <div class="body"><span class="tag eng">Engineering</span><h3>Hardware, embedded and hybrid solar systems</h3>
+        <p>Designed a ventilated, hinged acrylic splash guard with stainless standoffs for a 6 kW Deye hybrid solar inverter and 51.2 V battery bank, alongside multimeter circuit diagnostics and microcontroller prototyping with Arduino, ESP32-S3 and Raspberry Pi.</p></div>
       </article>
     </div>
   </div>
@@ -378,7 +398,7 @@ footer a:hover{color:var(--teal-d)}
       <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Run IT alone, well</h3><p>Accounts, devices, onboarding and offboarding, and daily requests for about 80 people, with a written log of every task.</p></div>
       <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Admin SaaS tools</h3><p>Administer Slack and HubSpot, tidy notification noise, route tickets to the right queue and keep access current as staff change.</p></div>
       <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div><h3>Build Shopify stores</h3><p>Theme work, collections, navigation, search and tax setup, checked on every screen size before it ships.</p></div>
-      <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Turn data into reports</h3><p>Commission reconciliation across many carriers, call metrics, activity and export audits delivered on a fixed schedule.</p></div>
+      <div class="f rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Turn data into reports</h3><p>Commission reconciliation across many carriers, ServiceNow ticket and SLA trend analysis, call metrics, and HubSpot activity and export audits delivered on a fixed schedule.</p></div>
     </div>
   </div>
 </section>
@@ -387,10 +407,12 @@ footer a:hover{color:var(--teal-d)}
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">03 / Experience</span><h2>Experience</h2></div>
     <div class="tl">
-      <div class="job now rv"><span class="eyebrow">Current · Remote</span><h3>IT Specialist, 3PL fulfillment</h3><p>Support for a logistics and fulfillment operation: systems, user support and tooling that keep orders moving.</p></div>
-      <div class="job rv"><span class="eyebrow">Since 2022 · Remote</span><h3>IT lead, insurance agency</h3><p>Sole IT person for about 80 users across a US office and an overseas office. Slack and HubSpot admin, phone system, email provisioning, network routing and recurring operational reports.</p></div>
-      <div class="job rv"><span class="eyebrow">Since 2023</span><h3>Shopify developer, independent</h3><p>Design, build and maintenance of two ecommerce stores, from theme to tax setup.</p></div>
-      <div class="job rv"><span class="eyebrow">Almost 8 years</span><h3>Equinix</h3><p><strong>IT Global Helpdesk Supervisor</strong> · <a href="https://www.equinix.com/" target="_blank" rel="noopener noreferrer">Data Center account</a>, employed through IBEX Global. Long tenure in a large customer-experience operation before moving fully into IT and ecommerce work.</p></div>
+      <div class="job now rv"><span class="eyebrow">Current · Remote</span><h3>IT Specialist, 3PL fulfillment</h3><p>Tier 2 systems and user support for logistics and fulfillment operations. Troubleshooting order and inventory sync workflows across Infoplus WMS, ShipStation, Shopify, Tray.io and ClickUp, backed by documented SOPs.</p></div>
+      <div class="job rv"><span class="eyebrow">Since 2022 · Remote</span><h3>IT lead, insurance agency</h3><p>Sole IT owner for about 80 users across US and overseas offices. Manage Google Workspace, Action1 RMM endpoint automation, Slack, HubSpot, RingCentral, LastPass, webhook automations, cross-country VPN routing and recurring operational reports.</p></div>
+      <div class="job rv"><span class="eyebrow">Since 2023 · Independent</span><h3>Shopify developer</h3><p>End-to-end design, Liquid theme development, catalog and variant structuring, responsive QA and US sales tax setup for two live storefronts: muasupply.com and nailsupplyonline.com.</p></div>
+      <div class="job rv"><span class="eyebrow">Apr 2020 – Jun 2021</span><h3>Technical Support Manager, FedEx account</h3><p><em>Via IBEX Global.</em> Managed technical support operations for a high-volume logistics and delivery account, driving service capacity, team coaching and escalated issue resolution.</p></div>
+      <div class="job rv"><span class="eyebrow">Apr 2017 – Apr 2020</span><h3>Technical Support Manager, AT&amp;T account</h3><p><em>Via IBEX Global.</em> Led technical support teams at telecom scale, focusing on support floor performance, service capacity planning, coaching and complex customer escalations.</p></div>
+      <div class="job rv"><span class="eyebrow">Almost 8 years with IBEX</span><h3>Equinix</h3><p><strong>IT Global Helpdesk Supervisor</strong> · <a href="https://www.equinix.com/" target="_blank" rel="noopener noreferrer">Data Center account</a>, employed through IBEX Global. Supervised global enterprise helpdesk operations on ServiceNow, managing incident queues and SLA performance across data center teams. Built recurring ServiceNow reports and analyzed ticket volume and resolution trends to guide data-driven staffing and process decisions.</p></div>
     </div>
     <p class="note rv">Full history and references are available on request.</p>
   </div>
@@ -400,10 +422,10 @@ footer a:hover{color:var(--teal-d)}
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">04 / Skills</span><h2>Tools and skills</h2></div>
     <div class="sk-grid">
-      <div class="sk rv"><h3>ECOMMERCE</h3><ul class="chips"><li>Shopify themes</li><li>Liquid</li><li>Collections and navigation</li><li>Sales tax setup</li><li>Responsive QA</li></ul></div>
-      <div class="sk rv"><h3>BUSINESS SYSTEMS</h3><ul class="chips"><li>HubSpot admin</li><li>HubSpot reports</li><li>Slack admin</li><li>RingCentral</li><li>Google Workspace</li></ul></div>
-      <div class="sk rv"><h3>IT OPERATIONS</h3><ul class="chips"><li>User support</li><li>Onboarding</li><li>VPN and routing</li><li>UniFi</li><li>Email provisioning</li></ul></div>
-      <div class="sk rv"><h3>DATA AND AUTOMATION</h3><ul class="chips"><li>Reporting</li><li>Spreadsheets</li><li>Ollama</li><li>Workflow automation</li></ul></div>
+      <div class="sk rv"><h3>ECOMMERCE</h3><ul class="chips"><li>Shopify themes</li><li>Liquid</li><li>Catalog &amp; variant management</li><li>Collections &amp; navigation</li><li>Sales tax setup</li><li>Responsive QA</li></ul></div>
+      <div class="sk rv"><h3>BUSINESS &amp; 3PL SYSTEMS</h3><ul class="chips"><li>HubSpot admin</li><li>ServiceNow (ITSM)</li><li>Slack admin</li><li>Infoplus WMS</li><li>ShipStation</li><li>RingCentral</li><li>Google Workspace</li><li>ClickUp</li></ul></div>
+      <div class="sk rv"><h3>IT OPERATIONS &amp; SECURITY</h3><ul class="chips"><li>Action1 RMM</li><li>User &amp; endpoint support</li><li>Onboarding / offboarding</li><li>VPN &amp; DrayTek routing</li><li>LastPass</li><li>Hyper-V</li><li>PowerShell</li></ul></div>
+      <div class="sk rv"><h3>DATA &amp; AUTOMATION</h3><ul class="chips"><li>ServiceNow &amp; HubSpot reporting</li><li>Ticket &amp; SLA trend analysis</li><li>Spreadsheets</li><li>Pabbly Connect</li><li>Tray.io</li><li>Ollama (local AI)</li></ul></div>
     </div>
   </div>
 </section>
@@ -465,9 +487,6 @@ footer a:hover{color:var(--teal-d)}
   else{
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     rv.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
-    var co=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var n=x.target,to=+n.dataset.to,s=n.dataset.suffix,t0=performance.now();
-      (function f(t){var p=Math.min((t-t0)/1200,1),v=Math.round(to*(1-Math.pow(1-p,3)));n.textContent=v+(p===1?s:'');if(p<1)requestAnimationFrame(f)})(t0);co.unobserve(n)})},{threshold:.6});
-    d.querySelectorAll('.num').forEach(function(n){co.observe(n)});
   }
   var secs=[].slice.call(d.querySelectorAll('main section[id]')),ls=[].slice.call(m.querySelectorAll('a'));
   addEventListener('scroll',function(){var y=scrollY+120,cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});ls.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})},{passive:true});
