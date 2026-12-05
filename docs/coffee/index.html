@@ -130,6 +130,24 @@ footer a:hover{color:var(--mint)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.top,.burger,.cta,.skip{display:none}body,main{background:#fff!important;color:#000!important}*{color:#000!important}}
+
+/* Compact phone layout: heading, QR and Save button first; steps after */
+@media (max-width:900px) and (min-height:521px){
+  main{display:block;padding:88px 0 30px}
+  .grid{gap:0}
+  .grid>div:first-child{display:contents}
+  .badge{order:1;justify-self:start;margin:0 0 12px;padding:6px 12px;font-size:.78rem}
+  h1{order:2;font-size:clamp(2rem,9vw,2.6rem)}
+  .lede{order:3;margin:10px 0 16px;font-size:1.05rem;max-width:none}
+  .qr{order:4;max-width:300px;padding:10px;border-radius:22px}
+  .qr-note{padding:8px 8px 4px;font-size:.8rem}
+  .cta{order:5;margin-top:14px}
+  .sub{order:6;margin-top:18px;font-size:.9rem;line-height:1.5;max-width:none}
+  .steps{order:7;margin-top:12px;gap:8px;max-width:none}
+  .steps li{font-size:.88rem;line-height:1.45;gap:10px}
+  .hint{order:8;margin-top:12px}
+  .fine{order:9;margin-top:8px}
+}
 </style>
 </head>
 <body>
