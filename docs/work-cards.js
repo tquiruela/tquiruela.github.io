@@ -575,3 +575,180 @@
     sync();
   })();
 })();
+
+
+/* ===== Mobile polish: Focus accordion + Skills tabs (portrait phones only; reverts on wider screens) ===== */
+(function () {
+  'use strict';
+  var mq = window.matchMedia('(max-width: 639px)');
+  var focus = document.getElementById('focus');
+  var skills = document.getElementById('skills');
+  var focusSaved = null;
+  var uid = 0;
+
+  function setOpen(card, open) {
+    card.classList.toggle('is-open', open);
+    var b = card.querySelector('.fx-btn');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function enhanceFocus() {
+    if (!focus || focus.classList.contains('fx-on')) return;
+    var cards = focus.querySelectorAll('.f');
+    if (!cards.length) return;
+    focusSaved = [];
+    Array.prototype.forEach.call(cards, function (card) {
+      focusSaved.push(card.innerHTML);
+      var h3 = card.querySelector('h3');
+      var p = card.querySelector('p');
+      if (!h3 || !p) return;
+      var id = 'fx-panel-' + (++uid);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fx-btn';
+      btn.setAttribute('aria-controls', id);
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = h3.textContent;
+      h3.textContent = '';
+      h3.appendChild(btn);
+      var panel = document.createElement('div');
+      panel.className = 'fx-panel';
+      panel.id = id;
+      var inner = document.createElement('div');
+      inner.className = 'fx-in';
+      inner.appendChild(p);
+      panel.appendChild(inner);
+      card.appendChild(panel);
+    });
+    focus.classList.add('fx-on');
+    setOpen(cards[0], true);
+  }
+
+  function revertFocus() {
+    if (!focus || !focus.classList.contains('fx-on')) return;
+    var cards = focus.querySelectorAll('.f');
+    Array.prototype.forEach.call(cards, function (card, i) {
+      if (focusSaved && focusSaved[i] != null) card.innerHTML = focusSaved[i];
+      card.classList.remove('is-open');
+    });
+    focus.classList.remove('fx-on');
+    focusSaved = null;
+  }
+
+  if (focus) {
+    focus.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.fx-btn') : null;
+      if (!b || !focus.classList.contains('fx-on')) return;
+      var card = b.closest('.f');
+      var willOpen = !card.classList.contains('is-open');
+      Array.prototype.forEach.call(focus.querySelectorAll('.f'), function (c) { setOpen(c, false); });
+      if (willOpen) setOpen(card, true);
+    });
+  }
+
+  var tabs = null;
+
+  function selectTab(i, moveFocus) {
+    var list = tabs ? tabs.querySelectorAll('.sk-tab') : [];
+    var cards = skills.querySelectorAll('.sk');
+    Array.prototype.forEach.call(list, function (t, j) {
+      var on = j === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && moveFocus) t.focus();
+    });
+    Array.prototype.forEach.call(cards, function (c, j) { c.classList.toggle('is-active', j === i); });
+  }
+
+  function enhanceSkills() {
+    if (!skills || skills.classList.contains('fx-on')) return;
+    var grid = skills.querySelector('.sk-grid');
+    var cards = grid ? grid.querySelectorAll('.sk') : [];
+    if (!cards.length) return;
+    tabs = document.createElement('div');
+    tabs.className = 'sk-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Skill groups');
+    Array.prototype.forEach.call(cards, function (card, i) {
+      var h3 = card.querySelector('h3');
+      var label = h3 ? h3.textContent.trim() : 'Group ' + (i + 1);
+      var items = card.querySelectorAll('.chips li');
+      var tid = 'fx-tab-' + (++uid);
+      var pid = 'fx-tabpanel-' + uid;
+      var t = document.createElement('button');
+      t.type = 'button';
+      t.className = 'sk-tab';
+      t.id = tid;
+      t.setAttribute('role', 'tab');
+      t.setAttribute('aria-controls', pid);
+      var l = document.createElement('span');
+      l.className = 'sk-tab-l';
+      l.textContent = label;
+      var n = document.createElement('span');
+      n.className = 'sk-tab-n';
+      n.textContent = String(items.length);
+      n.setAttribute('aria-hidden', 'true');
+      t.appendChild(l);
+      t.appendChild(n);
+      tabs.appendChild(t);
+      card.id = pid;
+      card.setAttribute('role', 'tabpanel');
+      card.setAttribute('aria-labelledby', tid);
+      Array.prototype.forEach.call(items, function (li, j) { li.style.setProperty('--i', j); });
+    });
+    tabs.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('.sk-tab') : null;
+      if (!t) return;
+      selectTab(Array.prototype.indexOf.call(tabs.children, t), false);
+    });
+    tabs.addEventListener('keydown', function (e) {
+      var list = tabs.querySelectorAll('.sk-tab');
+      var cur = Array.prototype.indexOf.call(list, document.activeElement);
+      if (cur < 0) return;
+      var next = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (cur + 1) % list.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (cur - 1 + list.length) % list.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = list.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      selectTab(next, true);
+    });
+    grid.parentNode.insertBefore(tabs, grid);
+    skills.classList.add('fx-on');
+    selectTab(0, false);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { skills.classList.add('fx-seen'); io.disconnect(); }
+        });
+      }, { threshold: 0.12 });
+      io.observe(tabs);
+    } else {
+      skills.classList.add('fx-seen');
+    }
+  }
+
+  function revertSkills() {
+    if (!skills || !skills.classList.contains('fx-on')) return;
+    if (tabs && tabs.parentNode) tabs.parentNode.removeChild(tabs);
+    tabs = null;
+    Array.prototype.forEach.call(skills.querySelectorAll('.sk'), function (c) {
+      c.classList.remove('is-active');
+      c.removeAttribute('role');
+      c.removeAttribute('aria-labelledby');
+      c.removeAttribute('id');
+    });
+    skills.classList.remove('fx-on');
+  }
+
+  function sync() {
+    if (mq.matches) { enhanceFocus(); enhanceSkills(); }
+    else { revertFocus(); revertSkills(); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
+  else sync();
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  else if (mq.addListener) mq.addListener(sync);
+})();
