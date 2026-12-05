@@ -463,3 +463,18 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
 
 /* Experience chips: collapsed on phones until the role is opened */
 @media (max-width:639px){#experience .wc-job:not(.wc-open) .stack{display:none}#experience .wc-job.wc-open .stack{margin-top:10px}}
+
+/* Certifications: all credentials equally visible on every device */
+@media (max-width:639px){
+  #certifications .cr-subs{grid-template-rows:1fr !important;visibility:visible !important;transition:none !important}
+  #certifications .cr-toggle{display:none !important}
+}
+/* Contact: unified button hover */
+#contact .cbox .btn{transition:transform .22s var(--fx-ease),box-shadow .22s var(--fx-ease),background-color .22s ease,border-color .22s ease,color .22s ease}
+@media (hover:hover){
+  #contact .cbox .btn.pri:hover{background:linear-gradient(135deg,#ffffff,#c8fbee);transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(45,212,191,.75),0 0 0 1px rgba(45,212,191,.55)}
+  #contact .cbox .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(94,234,212,.6);transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(45,212,191,.55)}
+}
+#contact .cbox .btn:active{transform:translateY(0)}
+#contact .cbox .btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#contact .cbox .btn{transition:none}#contact .cbox .btn:hover{transform:none}}
