@@ -2,11 +2,11 @@
    Final values stay in the HTML, so no-JS and reduced-motion users see them immediately. */
 (function () {
   'use strict';
-  var els = [].slice.call(document.querySelectorAll('.stats .num[data-to]'));
+  var els = [].slice.call(document.querySelectorAll('.stats .num[data-to], .cr-sum .num[data-to]'));
   if (!els.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var DURATION = 1600, STAGGER = 140, done = [];
+  var DURATION = 1800, STAGGER = 140, done = [];
 
   function finalText(el) { return el.getAttribute('data-to') + (el.getAttribute('data-suffix') || ''); }
 
