@@ -10,9 +10,16 @@
 <meta property="og:title" content="Tom Louise Quiruela · IT Specialist &amp; Shopify Developer">
 <meta property="og:description" content="I keep small teams running and build the systems, storefronts and reports they rely on.">
 <meta property="og:url" content="https://tquiruela.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://tquiruela.github.io/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tom Louise Quiruela, IT specialist and Shopify developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tquiruela.github.io/og-card.png">
 <link rel="canonical" href="https://tquiruela.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1220'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%232dd4bf'%3ETQ%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -193,11 +200,11 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem)
 .car-btn svg{width:20px;height:20px}
 .car-btn:hover:not(:disabled){background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px)}
 .car-btn:disabled{opacity:.35;cursor:default}
-.car-track{position:relative;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px 2px 28px;scrollbar-width:none;cursor:grab}
+.car-track{--sw:min(560px,76vw);position:relative;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:16px calc(50% - var(--sw)/2) 32px;scrollbar-width:none;cursor:grab}
 .car-track::-webkit-scrollbar{display:none}
 .car-track.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
 .car-track.drag .slide{pointer-events:none}
-.slide{flex:0 0 min(560px,86%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,border-color .3s}
+.slide{flex:0 0 var(--sw);scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;opacity:.5;transform:scale(.94);cursor:pointer;transition:box-shadow .35s,border-color .35s,opacity .35s,transform .35s}
 .slide:hover{box-shadow:0 30px 50px -28px rgba(10,18,32,.35);border-color:#cbd5e1}
 .slide-img{display:grid;place-items:center;aspect-ratio:1772/928;background:#0b1220;overflow:hidden;position:relative}
 .slide-img>img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
@@ -213,6 +220,15 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem)
 .car-dots button{position:relative;width:9px;height:9px;border-radius:99px;border:0;padding:0;background:#cbd5e1;cursor:pointer;transition:width .3s,background .3s}
 .car-dots button::after{content:"";position:absolute;inset:-10px}
 .car-dots button[aria-current=true]{width:26px;background:var(--teal)}
+/* carousel: centred active card */
+.slide.on,.slide.on:hover{opacity:1;transform:none;cursor:auto;border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),0 26px 60px -26px rgba(20,184,166,.6)}
+.car-track:not(.notilt) .slide.before{transform:perspective(900px) rotateY(9deg) scale(.92)}
+.car-track:not(.notilt) .slide.after{transform:perspective(900px) rotateY(-9deg) scale(.92)}
+.slide.on.land{animation:carLand .6s ease-out}
+@keyframes carLand{0%{box-shadow:0 0 0 2px var(--teal),0 0 0 0 rgba(20,184,166,.55)}100%{box-shadow:0 0 0 2px var(--teal),0 0 0 22px rgba(20,184,166,0)}}
+.car-hint{margin:4px 0 0;text-align:center;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--muted);transition:opacity .6s}
+.car-hint.gone{opacity:0}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}.slide.on.land{animation:none}.car-track .slide.before,.car-track .slide.after{transform:scale(.94)}}
 
 /* contact */
 .contact{padding:clamp(72px,10vw,120px) 0}
@@ -261,7 +277,7 @@ footer a:hover{color:var(--teal-d)}
   .links a.coffee{margin-top:6px;justify-content:center}
   .work-grid,.focus-grid,.sk-grid{grid-template-columns:1fr}
 
-  .slide{flex-basis:88%}.car-btn{width:44px;height:44px}.car-count{display:none}
+  .car-track{--sw:70vw;gap:12px}.car-btn{width:44px;height:44px}.car-count{display:none}
   .cta .btn{flex:1 1 100%;justify-content:center}
   .fact{flex-direction:column;gap:2px}.fact dd{text-align:left}
 }
@@ -310,6 +326,7 @@ footer a:hover{color:var(--teal-d)}
 .work-grid .tag.live::before{animation:none!important}
 .card:hover{transform:none!important}
 }
+@media (max-width:360px){.car-track{--sw:64vw}}
 </style>
 </head>
 <body>
@@ -498,6 +515,7 @@ footer a:hover{color:var(--teal-d)}
 <article class="slide" role="group" aria-roledescription="slide" aria-label="10 of 10"><a class="slide-img" href="https://www.coursera.org/account/accomplishments/records/TU0FZ4YL3NR6" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Verify ITIL 4: Foundations and Framework on Coursera (opens in a new tab)"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~TU0FZ4YL3NR6/CERTIFICATE_LANDING_PAGE~TU0FZ4YL3NR6.jpeg" width="1772" height="928" alt="Coursera certificate preview: ITIL 4: Foundations and Framework, awarded to Tom Louise Quiruela" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add('noimg')"></a><div class="body"><span class="tag ops">Logical Operations</span><h3>ITIL 4: Foundations and Framework</h3><p class="cm">Course · Issued May 2026</p><p class="cid">ID TU0FZ4YL3NR6</p><a class="visit" href="https://www.coursera.org/account/accomplishments/records/TU0FZ4YL3NR6" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Verify ITIL 4: Foundations and Framework on Coursera (opens in a new tab)">Verify on Coursera <span aria-hidden="true">↗</span></a></div></article>
       </div>
       <div class="car-dots" id="carDots"></div>
+<p class="car-hint" id="carHint">Drag, swipe or click a side card</p>
     </div>
   </div>
 </section>
@@ -513,6 +531,7 @@ footer a:hover{color:var(--teal-d)}
         <a class="btn pri" href="https://github.com/tquiruela" target="_blank" rel="noopener noreferrer">github.com/tquiruela <span aria-hidden="true">↗</span></a>
         <a class="btn ghost" href="https://www.linkedin.com/in/tl-quiruela/" target="_blank" rel="noopener noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a>
         <a class="btn ghost" href="https://muasupply.com" target="_blank" rel="noopener noreferrer">See a live store <span aria-hidden="true">↗</span></a>
+<a class="btn ghost" href="Tom-Louise-Quiruela-Resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
         <button class="btn ghost" id="copyEmail" type="button" data-email="quiruela.tomlouise@gmail.com" aria-label="Copy email address quiruela.tomlouise@gmail.com">Copy email</button>
         <span class="sr" id="copyMsg" role="status" aria-live="polite"></span>
       </div>
@@ -544,26 +563,37 @@ footer a:hover{color:var(--teal-d)}
 </script>
 <script>
 (function(){
-  var t=document.getElementById('carTrack'); if(!t) return;
-  var sl=[].slice.call(t.querySelectorAll('.slide')), n=sl.length, prev=document.getElementById('carPrev'), next=document.getElementById('carNext'), dots=document.getElementById('carDots'), cnt=document.getElementById('carCount');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, raf=0, moved=0;
-  sl.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Go to certificate '+(i+1)+' of '+n);b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
-  var db=[].slice.call(dots.children);
-  function idx(){var x=t.scrollLeft,best=0,bd=1e9;sl.forEach(function(s,i){var d=Math.abs(s.offsetLeft-x);if(d<bd){bd=d;best=i}});if(t.scrollLeft+t.clientWidth>=t.scrollWidth-3)best=n-1;return best}
-  function upd(){var i=idx();db.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});if(cnt)cnt.textContent=(i+1)+' / '+n;prev.disabled=t.scrollLeft<=2;next.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-3}
-  function go(i){i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:sl[i].offsetLeft-2,behavior:reduce?'auto':'smooth'})}
-  prev.addEventListener('click',function(){go(idx()-1)});
-  next.addEventListener('click',function(){go(idx()+1)});
-  t.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
-  t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(n-1)}});
-  var sx=0,sl0=0,down=false;
-  t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=0;sx=e.clientX;sl0=t.scrollLeft});
-  window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=Math.abs(dx);t.classList.add('drag')}if(t.classList.contains('drag'))t.scrollLeft=sl0-dx});
-  window.addEventListener('pointerup',function(){if(!down)return;down=false;if(t.classList.contains('drag')){t.classList.remove('drag');go(idx())}});
-  t.addEventListener('click',function(e){if(moved>4){e.preventDefault();e.stopPropagation();moved=0}},true);
-  t.addEventListener('dragstart',function(e){e.preventDefault()});
-  addEventListener('resize',upd);
-  upd();
+var t=document.getElementById('carTrack'); if(!t) return;
+var sl=[].slice.call(t.querySelectorAll('.slide')), n=sl.length, prev=document.getElementById('carPrev'), next=document.getElementById('carNext'), dots=document.getElementById('carDots'), cnt=document.getElementById('carCount'), hint=document.getElementById('carHint');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, raf=0, moved=0, cur=-1, hinted=false, st=0, landT=0, lastTs=0, slow=0;
+/* tilt is cosmetic: switch it off for reduced motion, Data Saver, low-memory phones, or a device that cannot keep up */
+function noTilt(){t.classList.add('notilt');try{sessionStorage.setItem('carNoTilt','1')}catch(_){}}
+try{var cn=navigator.connection;if(reduce||(cn&&cn.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||sessionStorage.getItem('carNoTilt')==='1')t.classList.add('notilt')}catch(_){if(reduce)t.classList.add('notilt')}
+function hide(){if(hinted)return;hinted=true;if(hint)hint.classList.add('gone')}
+sl.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Go to certificate '+(i+1)+' of '+n);b.addEventListener('click',function(){hide();go(i)});dots.appendChild(b)});
+var db=[].slice.call(dots.children);
+function centerIdx(){var c=t.scrollLeft+t.clientWidth/2,best=0,bd=1e9;sl.forEach(function(s,i){var d=Math.abs(s.offsetLeft+s.offsetWidth/2-c);if(d<bd){bd=d;best=i}});return best}
+function upd(){var i=centerIdx();if(i!==cur){cur=i;sl.forEach(function(s,k){s.classList.toggle('on',k===i);s.classList.toggle('before',k===i-1);s.classList.toggle('after',k===i+1);if(k===i)s.setAttribute('aria-current','true');else s.removeAttribute('aria-current')});db.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});if(cnt)cnt.textContent=(i+1)+' / '+n;prev.disabled=i<=0;next.disabled=i>=n-1}}
+function land(){lastTs=0;if(cur<0)return;var s=sl[cur];s.classList.remove('land');void s.offsetWidth;s.classList.add('land');clearTimeout(landT);landT=setTimeout(function(){s.classList.remove('land')},700)}
+function go(i,instant){i=Math.max(0,Math.min(n-1,i));var s=sl[i];t.scrollTo({left:s.offsetLeft+s.offsetWidth/2-t.clientWidth/2,behavior:(instant||reduce)?'instant':'smooth'})}
+prev.addEventListener('click',function(){hide();go(centerIdx()-1)});
+next.addEventListener('click',function(){hide();go(centerIdx()+1)});
+t.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(land,140);cancelAnimationFrame(raf);raf=requestAnimationFrame(function(ts){if(lastTs&&ts-lastTs>60&&ts-lastTs<400){if(++slow>=4)noTilt()}lastTs=ts;upd()})},{passive:true});
+t.addEventListener('keydown',function(e){var k=e.key,i=centerIdx();if(k==='ArrowRight'){e.preventDefault();hide();go(i+1)}else if(k==='ArrowLeft'){e.preventDefault();hide();go(i-1)}else if(k==='Home'){e.preventDefault();hide();go(0)}else if(k==='End'){e.preventDefault();hide();go(n-1)}});
+t.addEventListener('touchstart',hide,{passive:true});
+var sx=0,sl0=0,ldx=0,t0=0,i0=0,down=false;
+t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;hide();down=true;moved=0;ldx=0;sx=e.clientX;sl0=t.scrollLeft;t0=Date.now();i0=centerIdx()});
+window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=Math.abs(dx);t.classList.add('drag')}if(t.classList.contains('drag')){ldx=dx;t.scrollLeft=sl0-dx}});
+function release(){if(!down)return;down=false;if(t.classList.contains('drag')){t.classList.remove('drag');var v=Math.abs(ldx)/Math.max(1,Date.now()-t0),to=centerIdx();if(Math.abs(ldx)>=50||v>0.5)to=i0+(ldx<0?1:-1);go(to)}}
+window.addEventListener('pointerup',release);
+window.addEventListener('pointercancel',release);
+/* a click on a side card brings it to the centre instead of opening its link */
+t.addEventListener('click',function(e){if(moved>4){e.preventDefault();e.stopPropagation();moved=0;return}var s=e.target.closest&&e.target.closest('.slide');if(!s)return;var i=sl.indexOf(s);if(i>-1&&i!==cur){e.preventDefault();e.stopPropagation();hide();go(i)}},true);
+t.addEventListener('dragstart',function(e){e.preventDefault()});
+function relayout(){var k=cur<0?0:cur;go(k,true);upd()}
+addEventListener('resize',relayout);
+addEventListener('orientationchange',relayout);
+upd();
 })();
 (function(){var b=document.getElementById('copyEmail');if(!b)return;var m=document.getElementById('copyMsg'),t;
 function done(ok){clearTimeout(t);b.textContent=ok?'Copied \u2713':'Press Ctrl+C to copy';b.classList.toggle('ok',ok);m.textContent=ok?'Email address copied':'Copy failed';t=setTimeout(function(){b.textContent='Copy email';b.classList.remove('ok');m.textContent=''},2200)}
