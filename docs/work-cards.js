@@ -395,10 +395,10 @@
     var after = hero.querySelector('.hero-grid') || hero.lastElementChild;
     var reel = el('div', 'wrap wc-reel');
     reel.setAttribute('role', 'region');
-    reel.setAttribute('aria-label', 'Selected work preview');
+    reel.setAttribute('aria-label', 'Works and certification preview');
 
     var head = el('div', 'wc-reel-head');
-    head.appendChild(el('span', 'eyebrow', 'Selected work'));
+    head.appendChild(el('span', 'eyebrow', 'WORKS & CERTIFICATION PREVIEW'));
     var btns = el('div', 'wc-reel-btns');
     function arrow(dir) {
       var b = el('button', 'wc-arrow');
@@ -417,6 +417,31 @@
     head.appendChild(btns);
     reel.appendChild(head);
 
+    function buildCertItems() {
+      return [].slice.call(document.querySelectorAll('#certifications .slide')).map(function (s) {
+        var img = s.querySelector('.slide-img img');
+        var h = s.querySelector('h3');
+        var a = s.querySelector('.slide-img');
+        return { cert: true, title: h ? h.textContent : 'Certificate', img: img ? img.getAttribute('src') : '', href: a ? a.getAttribute('href') : '' };
+      }).filter(function (c) { return c.img; });
+    }
+    function certCard(it, dup) {
+      var b = el('button', 'wc-card wc-card-cert');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Open certificate: ' + it.title);
+      if (dup) { b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
+      var m = el('span', 'wc-card-m');
+      var im = document.createElement('img');
+      im.src = it.img; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+      m.appendChild(im);
+      b.appendChild(m);
+      var t2 = el('span', 'wc-card-b');
+      t2.appendChild(el('span', 'wc-card-tag', 'Certification'));
+      t2.appendChild(el('span', 'wc-card-t', it.title));
+      b.appendChild(t2);
+      b.addEventListener('click', function () { if (it.href) window.open(it.href, '_blank', 'noopener'); });
+      return b;
+    }
     var track = el('div', 'wc-reel-track');
     function card(it, dup) {
       var b = el('button', 'wc-card');
@@ -435,11 +460,13 @@
       return b;
     }
     // three identical sets so the strip can loop seamlessly in both directions
-    for (var c = 0; c < 3; c++) order.forEach(function (it) { track.appendChild(card(it, c !== 1)); });
+    var certs = buildCertItems();
+    var all = order.concat(certs);
+    for (var c = 0; c < 3; c++) all.forEach(function (it) { track.appendChild(it.cert ? certCard(it, c !== 1) : card(it, c !== 1)); });
     reel.appendChild(track);
     after.parentNode.insertBefore(reel, after.nextSibling);
 
-    var n = order.length, W = 0, pos = 0, lastSet = -1, auto = true, hover = false, visible = true, resumeT = 0, raf = 0, last = 0;
+    var n = all.length, W = 0, pos = 0, lastSet = -1, auto = true, hover = false, visible = true, resumeT = 0, raf = 0, last = 0;
     var SPEED = 32; // px per second
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
