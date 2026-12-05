@@ -140,7 +140,7 @@
         d.appendChild(mk('span', 'cr-sum-l', label));
         sum.appendChild(d);
       };
-      add(total, 'Credentials, all verifiable');
+      add(total, 'Credentials in total');
       counts.forEach(function (c) { if (c.n && c.t) add(c.n, c.t); });
       fe.appendChild(sum);
     }
