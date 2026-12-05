@@ -223,6 +223,9 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem)
 .cbox p{color:#cfe6e3;max-width:54ch;margin:18px 0 30px}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;list-style:none}
 .roles li{padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);font-size:.88rem}
+.btn.ghost{font-family:inherit;line-height:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn.ok{border-color:var(--mint);color:var(--mint)}
 .cbox .btn.pri{background:#fff;color:#0a1220;box-shadow:none}
 
 footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:.88rem}
@@ -422,7 +425,7 @@ footer a:hover{color:var(--teal-d)}
       <div class="job rv"><span class="eyebrow">Since 2023 · Independent</span><h3>Shopify developer</h3><p>End-to-end design, Liquid theme development, catalog and variant structuring, responsive QA and US sales tax setup for two live storefronts: muasupply.com and nailsupplyonline.com.</p></div>
       <div class="job rv"><span class="eyebrow">Apr 2020 – Jun 2021</span><h3>Technical Support Manager, FedEx account</h3><p><em>Via IBEX Global.</em> Managed technical support operations for a high-volume logistics and delivery account, driving service capacity, team coaching and escalated issue resolution.</p></div>
       <div class="job rv"><span class="eyebrow">Apr 2017 – Apr 2020</span><h3>Technical Support Manager, AT&amp;T account</h3><p><em>Via IBEX Global.</em> Led technical support teams at telecom scale, focusing on support floor performance, service capacity planning, coaching and complex customer escalations.</p></div>
-      <div class="job rv"><span class="eyebrow">IBEX Global · almost 8 years total</span><h3>Equinix</h3><p><strong>IT Global Helpdesk Supervisor</strong> · <a href="https://www.equinix.com/" target="_blank" rel="noopener noreferrer">Data Center account <span aria-hidden="true">↗</span></a>, employed through IBEX Global. Supervised global enterprise helpdesk operations on ServiceNow, managing incident queues and SLA performance across data center teams. Built recurring ServiceNow reports and analyzed ticket volume and resolution trends to guide data-driven staffing and process decisions.</p></div>
+      <div class="job rv"><span class="eyebrow">IBEX Global · almost 8 years total</span><h3>IT Global Helpdesk Supervisor, Equinix account</h3><p><em>Via IBEX Global.</em> Equinix was the client; I stayed an IBEX Global employee throughout, on the <a href="https://www.equinix.com/" target="_blank" rel="noopener noreferrer">Data Center account <span aria-hidden="true">↗</span></a>. Supervised global enterprise helpdesk operations on ServiceNow, managing incident queues and SLA performance across data center teams. Built recurring ServiceNow reports and analyzed ticket volume and resolution trends to guide data-driven staffing and process decisions.</p></div>
     </div>
     <p class="note rv">Full history and references are available on request.</p>
   </div>
@@ -475,6 +478,8 @@ footer a:hover{color:var(--teal-d)}
         <a class="btn pri" href="https://github.com/tquiruela" target="_blank" rel="noopener noreferrer">github.com/tquiruela <span aria-hidden="true">↗</span></a>
         <a class="btn ghost" href="https://www.linkedin.com/in/tl-quiruela/" target="_blank" rel="noopener noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a>
         <a class="btn ghost" href="https://muasupply.com" target="_blank" rel="noopener noreferrer">See a live store <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost" id="copyEmail" type="button" data-email="quiruela.tomlouise@gmail.com" aria-label="Copy email address quiruela.tomlouise@gmail.com">Copy email</button>
+        <span class="sr" id="copyMsg" role="status" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -525,6 +530,10 @@ footer a:hover{color:var(--teal-d)}
   addEventListener('resize',upd);
   upd();
 })();
+(function(){var b=document.getElementById('copyEmail');if(!b)return;var m=document.getElementById('copyMsg'),t;
+function done(ok){clearTimeout(t);b.textContent=ok?'Copied \u2713':'Press Ctrl+C to copy';b.classList.toggle('ok',ok);m.textContent=ok?'Email address copied':'Copy failed';t=setTimeout(function(){b.textContent='Copy email';b.classList.remove('ok');m.textContent=''},2200)}
+function fb(e){var x=document.createElement('textarea');x.value=e;x.setAttribute('readonly','');x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand('copy')}catch(_){}document.body.removeChild(x);done(ok)}
+b.addEventListener('click',function(){var e=b.dataset.email;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(function(){done(true)},function(){fb(e)})}else fb(e)})})();
 </script>
 </body>
 </html>
