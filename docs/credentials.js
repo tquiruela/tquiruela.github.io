@@ -123,6 +123,27 @@
     });
     var rest = items.filter(function (it) { return !it.used; });
     if (rest.length) cr.appendChild(group('More credentials', rest));
+    var fe = cr.querySelector('.cr-feat');
+    if (fe) {
+      var gs = [].slice.call(cr.querySelectorAll('.cr-group'));
+      var counts = gs.map(function (g) { return { t: g.querySelector('h3, h4, .cr-gt, .cr-head') ? g.querySelector('h3, h4, .cr-gt, .cr-head').textContent : '', n: g.querySelectorAll('.cr-row').length }; });
+      var total = (feat ? 1 : 0) + counts.reduce(function (a, c) { return a + c.n; }, 0);
+      var sum = mk('div', 'cr-sum');
+      sum.setAttribute('role', 'group');
+      sum.setAttribute('aria-label', 'Credential summary');
+      var add = function (n, label) {
+        var d = mk('div', 'cr-sum-i');
+        var num = mk('span', 'num', String(n));
+        num.setAttribute('data-to', String(n));
+        num.setAttribute('data-suffix', '');
+        d.appendChild(num);
+        d.appendChild(mk('span', 'cr-sum-l', label));
+        sum.appendChild(d);
+      };
+      add(total, 'Credentials, all verifiable');
+      counts.forEach(function (c) { if (c.n && c.t) add(c.n, c.t); });
+      fe.appendChild(sum);
+    }
     cr.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('.cr-toggle') : null;
       if (!t) return;
