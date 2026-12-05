@@ -269,8 +269,12 @@ footer a:hover{color:var(--teal-d)}
   html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}
 }
 @media print{.top,.burger,.cta,.skip{display:none}.hero,.skills,.cbox{background:#fff!important;color:#000!important}*{color:#000!important}}
+.page.shotimg.scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.page.shotimg.scroll picture{display:block}
+.page.shotimg.scroll img{height:auto;object-fit:initial;transform:none;width:100%;background:#fff}
+.shot:has(.scroll)::after{content:"Scroll to explore";position:absolute;right:28px;bottom:10px;font:500 .62rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(10,18,32,.85);color:var(--mint);border-radius:99px;padding:6px 10px;pointer-events:none}
+@media (max-width:760px) and (orientation:portrait){.shot:has(.scroll){aspect-ratio:1/1.1}}
 </style>
-<link rel="stylesheet" href="demo.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -329,13 +333,13 @@ footer a:hover{color:var(--teal-d)}
     <div class="sec-head rv"><span class="eyebrow">01 / Work</span><h2>Selected work</h2><p>Live stores, reporting that managers actually read, and the infrastructure underneath.</p></div>
     <div class="work-grid">
       <article class="card rv">
-        <div class="shot a" role="group" aria-label="Interactive demo of the MUA Supply storefront"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>muasupply.com</span></div><div class="page live" data-demo="mua"><img src="img/mua-brands.jpg" width="1471" height="812" alt="Screenshot of the MUA Supply Shop by Brands menu" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top left"></div></div></div>
+        <div class="shot a"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>muasupply.com</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable preview of the MUA Supply homepage"><picture><source media="(max-width:760px)" srcset="img/mua-mobile.jpg"><img src="img/mua-desktop.jpg" width="1440" height="4200" alt="Homepage of muasupply.com" loading="lazy" decoding="async"></picture></div></div></div>
         <div class="body"><span class="tag">Live store</span><h3>MUA Supply</h3>
         <p>Shopify storefront I designed and developed, then kept improving: homepage, Shop by Brands and Categories navigation, and theme fixes that hold up on phones and desktops in both orientations.</p>
         <a class="visit" href="https://muasupply.com" target="_blank" rel="noopener">muasupply.com <span aria-hidden="true">↗</span></a></div>
       </article>
       <article class="card rv">
-        <div class="shot b" role="group" aria-label="Interactive demo of the Nail Supply Online storefront"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>nailsupplyonline.com</span></div><div class="page live" data-demo="nso"><img src="img/nso-home.jpg" width="1471" height="812" alt="Screenshot of the Nail Supply Online homepage" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top left"></div></div></div>
+        <div class="shot b"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>nailsupplyonline.com</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable preview of the Nail Supply Online homepage"><picture><source media="(max-width:760px)" srcset="img/nso-mobile.jpg"><img src="img/nso-desktop.jpg" width="1440" height="4200" alt="Homepage of nailsupplyonline.com" loading="lazy" decoding="async"></picture></div></div></div>
         <div class="body"><span class="tag">Live store</span><h3>Nail Supply Online</h3>
         <p>A second Shopify store for US customers. Work covers search quality, brand and category browsing, sales tax setup for Texas, and a theme built to take future Shopify updates without breaking.</p>
         <a class="visit" href="https://nailsupplyonline.com" target="_blank" rel="noopener">nailsupplyonline.com <span aria-hidden="true">↗</span></a></div>
@@ -494,6 +498,5 @@ footer a:hover{color:var(--teal-d)}
   upd();
 })();
 </script>
-<script src="demo.js" defer></script>
 </body>
 </html>
