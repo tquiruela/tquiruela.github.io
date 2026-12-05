@@ -1,35 +1,20 @@
-# AstroZen - Personal Portfolio Website
+# Tom Louise Quiruela - Portfolio
 
-AstroZen is a minimalist, accessible and responsive portfolio template for your personal portfolio website. It is built with Astro and TailwindCSS.
+Personal portfolio site: IT operations, Shopify development and reporting.
 
-![zen-og](https://github.com/user-attachments/assets/7a72aaae-6652-4cd0-becc-8e6a3c224993)
+Live: https://tquiruela.github.io
 
-> [!NOTE]
-> The information contained in this template, including names, images, and content, is entirely fictitious and is intended solely to give the design a realistic appearance. Any coincidence with real-life people, events, or situations is purely coincidental. It is recommended that you replace this information with your own information.
+## How it is built
 
-## 🔥 Features
+A hand-built static site served by GitHub Pages from the `docs/` folder on `main`. No build step.
 
-- [x] Minimalist design. clean and simple
-- [x] Mobile-first responsive layout
-- [x] SEO-friendly and accessible
-- [x] Easy to customize with a single configuration file
+- `docs/index.html` - page markup and inline styles
+- `docs/work-cards.css`, `docs/work-cards.js` - mobile compaction, Selected work cards and the Works and Certification preview strip
+- `docs/demo.css`, `docs/demo.js` - styles and scripts for the demo sections
+- `docs/case/` - case study pages
 
-## ✅ Lighthouse Score
+Layouts are tested on phones and desktop, portrait and landscape.
 
-![performance](https://github.com/user-attachments/assets/4f95e2ca-03f9-4996-9e34-dcd179194c58)
+## License
 
-## 🚀 Getting Started
-
-Clone this repository to your local machine using Git.
-
-```scheme
-git clone https://github.com/immois/astro-zen.git
-cd astro-zen
-```
-
-| Command        | Action                                       |
-| :------------- | :------------------------------------------- |
-| `pnpm install` | Installs dependencies                        |
-| `pnpm dev`     | Starts local dev server at `localhost:4321`  |
-| `pnpm build`   | Build your production site to `./dist/`      |
-| `pnpm preview` | Preview your build locally, before deploying |
+MIT
