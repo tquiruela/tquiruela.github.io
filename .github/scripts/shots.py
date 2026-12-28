@@ -15,10 +15,12 @@ KINDS = {
 }
 BAD = ("just a moment", "access denied", "attention required", "403", "404", "password")
 HIDE = '[class*="cookie" i],[id*="cookie" i],[class*="consent" i],[id*="consent" i],[class*="newsletter-popup" i]{display:none!important}'
+# Shopify themes fade products in on scroll; show them right away so no shot is taken mid-fade.
+SHOW = '.scroll-trigger{opacity:1!important;transform:none!important;animation:none!important}'
 
 def shoot(browser, key, url, kind, cfg):
     cfg = dict(cfg); clip_h = cfg.pop("clip_h"); quality = cfg.pop("quality")
-    ctx = browser.new_context(locale="en-US", **cfg)
+    ctx = browser.new_context(locale="en-US", reduced_motion="reduce", **cfg)
     page = ctx.new_page()
     try:
         try:
@@ -27,7 +29,7 @@ def shoot(browser, key, url, kind, cfg):
             page.wait_for_timeout(3000)  # networkidle can time out on busy stores; the page is usually fine
         page.wait_for_timeout(2500)
         page.keyboard.press("Escape")
-        page.add_style_tag(content=HIDE)
+        page.add_style_tag(content=HIDE + SHOW)
         y = 0
         while y < clip_h:  # trigger lazy-loaded images
             page.evaluate("y => window.scrollTo(0, y)", y); page.wait_for_timeout(180); y += 500
