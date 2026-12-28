@@ -153,6 +153,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem)
 .card h3{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;line-height:1.15}
 .card p{color:var(--muted);font-size:.97rem}
 .visit{margin-top:auto;padding-top:8px;font-weight:600;color:var(--teal-d);display:inline-flex;gap:8px;align-items:center;font-size:.95rem}
+.visit+.visit{margin-top:0}
 .visit span{transition:transform .2s}.card:hover .visit span{transform:translate(3px,-3px)}
 
 /* focus */
@@ -328,7 +329,7 @@ footer a:hover{color:var(--teal-d)}
 }
 @media (max-width:360px){.car-track{--sw:64vw}}
 </style>
-<link rel="stylesheet" href="work-cards.css?v=15">
+<link rel="stylesheet" href="work-cards.css?v=16">
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo-hero')}catch(e){}</script>
 </head>
 <body>
@@ -392,13 +393,15 @@ footer a:hover{color:var(--teal-d)}
         <div class="shot a"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>muasupply.com</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable preview of the MUA Supply homepage"><picture><source media="(max-width:760px)" srcset="img/mua-mobile.jpg"><img src="img/mua-desktop.jpg" width="1440" height="4200" alt="Homepage of muasupply.com" loading="lazy" decoding="async"></picture></div></div></div>
         <div class="body"><span class="tag">Live store</span><h3>MUA Supply</h3>
         <p>Shopify storefront I designed and developed: responsive homepage and Shop by Brands and Categories navigation, catalog and variant structuring, and Liquid debugging, including removing a broken external script in theme.liquid that bottlenecked the theme editor.</p>
-        <a class="visit" href="https://muasupply.com" target="_blank" rel="noopener noreferrer">muasupply.com <span aria-hidden="true">↗</span></a></div>
+        <a class="visit" href="https://muasupply.com" target="_blank" rel="noopener noreferrer">muasupply.com <span aria-hidden="true">↗</span></a>
+        <a class="visit case" href="case/shopify-stores/">Read the case study <span aria-hidden="true">→</span></a></div>
       </article>
       <article class="card rv">
         <div class="shot b"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>nailsupplyonline.com</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable preview of the Nail Supply Online homepage"><picture><source media="(max-width:760px)" srcset="img/nso-mobile.jpg"><img src="img/nso-desktop.jpg" width="1440" height="4200" alt="Homepage of nailsupplyonline.com" loading="lazy" decoding="async"></picture></div></div></div>
         <div class="body"><span class="tag">Live store</span><h3>Nail Supply Online</h3>
         <p>A second Shopify store for US customers. Work covers search quality, brand and category browsing, sales tax setup for Texas, and a theme built to take future Shopify updates without breaking.</p>
-        <a class="visit" href="https://nailsupplyonline.com" target="_blank" rel="noopener noreferrer">nailsupplyonline.com <span aria-hidden="true">↗</span></a></div>
+        <a class="visit" href="https://nailsupplyonline.com" target="_blank" rel="noopener noreferrer">nailsupplyonline.com <span aria-hidden="true">↗</span></a>
+        <a class="visit case" href="case/shopify-stores/">Read the case study <span aria-hidden="true">→</span></a></div>
       </article>
       <article class="card rv">
         <div class="shot sx"><img src="img/1796479343041_image.png" width="1077" height="725" alt="Predictive search dropdown on a Shopify store showing recent searches, a seasonal Christmas shortcut, ideas by occasion, brand logos and color swatches" loading="lazy" decoding="async"></div>
@@ -408,7 +411,8 @@ footer a:hover{color:var(--teal-d)}
       <article class="card rv">
         <div class="shot"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>HubSpot dashboard</span></div><div class="page shotimg scroll" tabindex="0" role="region" aria-label="Scrollable preview of a HubSpot dashboard with company data blurred"><img src="img/dashboard-blurred.webp" width="1241" height="2721" alt="HubSpot dashboard with bar charts and tables, blurred so no company data is readable" loading="lazy" decoding="async"></div></div></div>
         <div class="body"><span class="tag ops">Operations</span><h3>HubSpot reporting</h3>
-        <p>Recurring month-to-date and end-of-day activity reports by person, a deal dashboard for the annual renewal season, and a monthly export audit. Built so managers read one page instead of pulling data by hand. Preview is scrollable; company data is blurred.</p></div>
+        <p>Recurring month-to-date and end-of-day activity reports by person, a deal dashboard for the annual renewal season, and a monthly export audit. Built so managers read one page instead of pulling data by hand. Preview is scrollable; company data is blurred.</p>
+        <a class="visit case" href="case/hubspot-reporting/">Read the case study <span aria-hidden="true">→</span></a></div>
       </article>
     </div>
     <h3 class="work-sub rv">Systems, automation and engineering</h3>
@@ -442,7 +446,7 @@ footer a:hover{color:var(--teal-d)}
           <li>Tested on a 20-question set, including trick and honesty questions</li>
         </ul>
         <p class="stack">Python · Ollama · RAG · AI Agents · PowerShell · Windows</p>
-        <a class="visit" href="https://github.com/tquiruela/local-ai-it-agent" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
+        <a class="visit case" href="case/local-ai-agent/">Read the case study <span aria-hidden="true">→</span></a></div>
       </article>
       <article class="card rv">
         <div class="shot c ai" aria-hidden="true">
@@ -527,7 +531,7 @@ footer a:hover{color:var(--teal-d)}
     <div class="cbox rv">
       <span class="eyebrow" style="color:var(--mint)">06 / Contact</span>
       <h2 style="margin-top:12px">Let's talk</h2>
-      <p>I am open to IT leadership, Shopify development, data analyst and 3PL logistics roles. Message me through GitHub or LinkedIn and I will reply with my resume and references.</p>
+      <p>I am open to IT leadership, Shopify development, data analyst and 3PL logistics roles. Email me or message me on LinkedIn and I will reply with my resume and references.</p>
       <ul class="roles"><li>IT leadership</li><li>Shopify development</li><li>Data analyst</li><li>3PL logistics</li></ul>
       <div class="cta" style="margin:0">
         <a class="btn pri" href="https://github.com/tquiruela" target="_blank" rel="noopener noreferrer">github.com/tquiruela <span aria-hidden="true">↗</span></a>
@@ -542,7 +546,7 @@ footer a:hover{color:var(--teal-d)}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Tom Louise Quiruela</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Tom Louise Quiruela</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
 (function(){
@@ -550,8 +554,10 @@ footer a:hover{color:var(--teal-d)}
   function sc(){top.classList.toggle('solid',window.scrollY>24)}
   sc();addEventListener('scroll',sc,{passive:true});
   b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
-  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  function shut(){m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')}
+  m.addEventListener('click',function(e){if(e.target.closest('a'))shut()});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+  var yr=d.getElementById('yr');if(yr)yr.textContent=Math.max(2026,new Date().getFullYear());
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rv=d.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)||reduce){rv.forEach(function(e){e.classList.add('in')});d.querySelectorAll('.num').forEach(function(n){n.textContent=n.dataset.to+n.dataset.suffix});}
@@ -693,7 +699,7 @@ b.addEventListener('click',function(){var e=b.dataset.email;if(navigator.clipboa
   }
 })();
 </script>
-<script src="work-cards.js?v=13" defer></script>
+<script src="work-cards.js?v=16" defer></script>
 <script src="credentials.js?v=14" defer></script>
 <script src="counters.js?v=13" defer></script>
 <script src="pointer-fx.js?v=14" defer></script>
