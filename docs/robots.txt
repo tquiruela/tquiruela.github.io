@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tquiruela.github.io/sitemap.xml
