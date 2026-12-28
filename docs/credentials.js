@@ -89,9 +89,9 @@
     if (it.img) {
       var a = link('cr-img', it.href || it.img, null, 'View the full ' + it.title + ' certificate');
       var im = mk('img');
-      im.src = it.img;
       im.alt = it.alt || '';
-      im.loading = 'lazy';
+      im.loading = 'lazy';   // before src, or the image loads straight away
+      im.src = it.img;
       a.appendChild(im);
       f.appendChild(a);
     }
