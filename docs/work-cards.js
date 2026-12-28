@@ -36,7 +36,8 @@
     var body = a.querySelector('.body') || a;
     var shot = a.querySelector('.shot');
     var imgs = shot ? [].slice.call(shot.querySelectorAll('img')) : [];
-    var link = body.querySelector('a.visit');
+    var link = body.querySelector('a.visit:not(.case)');
+    var study = body.querySelector('a.visit.case');
     return {
       title: txt(body.querySelector('h3')),
       tag: txt(body.querySelector('.tag')),
@@ -45,6 +46,7 @@
       bullets: [].slice.call(body.querySelectorAll('ul li')).map(txt),
       stack: txt(body.querySelector('p.stack')),
       link: link ? { href: link.getAttribute('href'), label: txt(link).replace(/\s*↗\s*$/, '') } : null,
+      study: study ? study.getAttribute('href') : '',
       label: shot && shot.querySelector('.bar span') ? txt(shot.querySelector('.bar span')) : '',
       media: imgs.map(function (i) { return i.closest('picture') || i; }),
       svg: !imgs.length && shot ? shot.querySelector('svg') : null
@@ -60,7 +62,6 @@
   /* ---------- tiles ---------- */
   var anchor = root.querySelector('.work-grid');
   var grid = el('div', 'wc-grid');
-  grid.setAttribute('role', 'list');
   anchor.parentNode.insertBefore(grid, anchor);
 
   var panners = [];
@@ -85,7 +86,6 @@
   function buildTile(it, idx) {
     var tile = el('button', 'wc-tile');
     tile.type = 'button';
-    tile.setAttribute('role', 'listitem');
     tile.setAttribute('aria-haspopup', 'dialog');
     tile.setAttribute('aria-label', 'Open project: ' + it.title);
 
@@ -267,12 +267,19 @@
       it.stack.split(/\s*·\s*/).forEach(function (x) { if (x) st.appendChild(el('span', '', x)); });
       text.appendChild(st);
     }
+    var ctas = el('div', 'wc-ctas');
     if (it.link && it.link.href) {
       var a = el('a', 'wc-cta'); a.href = it.link.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.appendChild(document.createTextNode(/github/.test(it.link.href) ? it.link.label : 'Visit ' + it.link.label));
       var ar = el('span', '', '↗'); ar.setAttribute('aria-hidden', 'true'); a.appendChild(ar);
-      text.appendChild(a);
+      ctas.appendChild(a);
     }
+    if (it.study) {
+      var cs = el('a', 'wc-cta' + (ctas.firstChild ? ' alt' : ''), 'Read the case study'); cs.href = it.study;
+      var ca = el('span', '', '→'); ca.setAttribute('aria-hidden', 'true'); cs.appendChild(ca);
+      ctas.appendChild(cs);
+    }
+    if (ctas.firstChild) text.appendChild(ctas);
 
     layout.appendChild(media);
     layout.appendChild(text);
@@ -742,7 +749,15 @@
     skills.classList.remove('fx-on');
   }
 
+  /* the Top skills strip scrolls sideways on phones: let keyboard users reach it there */
+  function skillStrip() {
+    var s = document.querySelector('.stats .skl');
+    if (!s) return;
+    if (mq.matches) s.tabIndex = 0; else s.removeAttribute('tabindex');
+  }
+
   function sync() {
+    skillStrip();
     if (mq.matches) { enhanceFocus(); enhanceSkills(); }
     else { revertFocus(); revertSkills(); }
   }
