@@ -386,7 +386,7 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   #contact .roles li { padding: 5px 11px; font-size: .78rem; }
   #contact .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
   #contact .cta .btn { width: auto; min-height: 52px; padding: 8px 8px; gap: 6px; font-size: .8rem; line-height: 1.2; justify-content: center; text-align: center; }
-  #contact .cta button.btn { grid-column: 1 / -1; }
+  #contact .cta button.btn, #contact .cta .btn.pri { grid-column: 1 / -1; }
   #contact .cta .btn:active { transform: scale(.97); }
 }
 
@@ -528,4 +528,14 @@ html.mo-tl #experience .job.mo-reached::before{scale:1;opacity:1}
 @media (prefers-reduced-motion:reduce){
   html.mo-hero .hero-grid > div:first-child > *,html.mo-hero .hero-grid > .facts{animation:none}
   .mo-progress{display:none}
+}
+
+/* v17: hero buttons stay on one row; GitHub is also in Contact */
+@media (max-width: 639px), (min-width: 1001px) and (max-width: 1239px), (max-height: 520px) and (orientation: landscape) {
+  section.hero .cta .btn.gh { display: none; }
+}
+@media (max-width: 379px) {
+  section.hero .cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section.hero .cta .btn { font-size: .82rem; }
+  section.hero .cta .btn svg { display: none; }
 }
