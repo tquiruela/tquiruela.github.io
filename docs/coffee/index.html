@@ -198,7 +198,7 @@ footer a:hover{color:var(--mint)}
   </div>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Tom Louise Quiruela</span><a href="../">← Back to portfolio</a></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Tom Louise Quiruela</span><a href="../">← Back to portfolio</a></div></footer>
 
 <script>
 (function(){
@@ -207,6 +207,7 @@ footer a:hover{color:var(--mint)}
   b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
   m.addEventListener('click',function(e){if(e.target.closest('a'))close()});
   d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var yr=d.getElementById('yr');if(yr)yr.textContent=Math.max(2026,new Date().getFullYear());
 })();
 
 (function(){
