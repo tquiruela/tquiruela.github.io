@@ -160,6 +160,9 @@ html.wc-lock, html.wc-lock body { overflow: hidden; }
   background: var(--mint, #5eead4); border-radius: 999px; transition: transform .2s, background .2s;
 }
 .wc-cta:hover { background: #fff; transform: translateY(-2px); }
+.wc-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.wc-cta.alt { color: #fff; background: transparent; border: 1.5px solid rgba(255, 255, 255, .35); }
+.wc-cta.alt:hover { background: rgba(255, 255, 255, .1); }
 .wc-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* side-by-side: tablets/desktop, and phones in landscape */
