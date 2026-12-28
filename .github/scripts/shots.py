@@ -10,8 +10,8 @@ SITES = {
     "nso": os.environ.get("NSO_URL", "https://nailsupplyonline.com"),
 }
 KINDS = {
-    "desktop": dict(viewport={"width": 1440, "height": 900}, device_scale_factor=1, clip_h=4200, quality=76),
-    "mobile": dict(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, clip_h=3000, quality=72),
+    "desktop": dict(viewport={"width": 1440, "height": 900}, device_scale_factor=1, clip_h=4200, quality=58),
+    "mobile": dict(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, clip_h=3000, quality=60),
 }
 BAD = ("just a moment", "access denied", "attention required", "403", "404", "password")
 HIDE = '[class*="cookie" i],[id*="cookie" i],[class*="consent" i],[id*="consent" i],[class*="newsletter-popup" i]{display:none!important}'
@@ -20,7 +20,7 @@ SHOW = '.scroll-trigger{opacity:1!important;transform:none!important;animation:n
 
 def shoot(browser, key, url, kind, cfg):
     cfg = dict(cfg); clip_h = cfg.pop("clip_h"); quality = cfg.pop("quality")
-    ctx = browser.new_context(locale="en-US", reduced_motion="reduce", **cfg)
+    ctx = browser.new_context(locale="en-US", **cfg)
     page = ctx.new_page()
     try:
         try:
