@@ -10,11 +10,11 @@
 <meta property="og:title" content="Two Shopify stores, built and run solo · Tom Louise Quiruela">
 <meta property="og:description" content="How I built and maintain MUA Supply and Nail Supply Online: theme work, catalog structure, custom predictive search, sales tax setup and responsive QA.">
 <meta property="og:url" content="https://tquiruela.github.io/case/shopify-stores/">
-<meta property="og:image" content="https://tquiruela.github.io/img/og-card.png">
+<meta property="og:image" content="https://tquiruela.github.io/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tquiruela.github.io/case/shopify-stores/">
-<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
-<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -27,7 +27,7 @@
 <section><h2><small>The problem</small>Stores that look fine but slow the owner down</h2><p>Both stores needed to be easy for shoppers to browse and search, and easy to keep updating. A heavy theme, a slow editor or a paid app for every feature would have made that harder over time.</p></section><section><h2><small>What I did</small>Theme, catalog and search, built in the theme itself</h2><ul class="pts"><li><b>MUA Supply:</b> responsive homepage and Shop by Brands and Categories navigation, catalog and variant structuring, and Liquid debugging, including removing a broken external script in theme.liquid that was bottlenecking the theme editor.</li><li><b>Nail Supply Online:</b> search quality, brand and category browsing, and sales tax setup for Texas, on a theme built to take future Shopify updates without breaking.</li><li><b>Custom predictive search:</b> a native in-theme dropdown with recent searches, seasonal and occasion quick-filters, brand logo browsing and color swatches.</li><li><b>Responsive QA:</b> every change is checked on phone and desktop, in portrait and landscape, before it ships.</li></ul></section><section><h2><small>The result</small>What changed</h2><div class="res"><div><b>Editor unblocked</b><span>The broken external script is gone, so the theme editor is no longer held back by it.</span></div><div><b>No paid search app</b><span>Predictive search ships in the theme, without app fees or external script bloat.</span></div><div><b>Update-ready</b><span>The Nail Supply Online theme is structured to take future Shopify updates.</span></div></div></section><section><h2><small>How I work</small>Careful by default</h2><p>Changes are made on a copy of the theme and reviewed before anything goes live. Prices and discounts are never changed without explicit approval, and anything else I find along the way is listed for later instead of quietly fixed.</p></section>
 <section><div class="cta"><a class="btn pri" href="../../#work">← Back to selected work</a><a class="btn" href="https://muasupply.com" target="_blank" rel="noopener noreferrer">muasupply.com ↗</a><a class="btn" href="https://nailsupplyonline.com" target="_blank" rel="noopener noreferrer">nailsupplyonline.com ↗</a></div></section>
 </div></main>
-<footer><div class="wrap">© 2026 Tom Louise Quiruela</div></footer>
-<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;function s(t,v){r.setAttribute('data-theme',t);b.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');if(v)try{localStorage.setItem('theme',t)}catch(e){}}s(r.getAttribute('data-theme')||'light');b.addEventListener('click',function(){s(r.getAttribute('data-theme')==='dark'?'light':'dark',1)})})();</script>
+<footer><div class="wrap">© <span id="yr">2026</span> Tom Louise Quiruela</div></footer>
+<script>document.getElementById('yr').textContent=Math.max(2026,new Date().getFullYear());(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;function s(t,v){r.setAttribute('data-theme',t);b.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');if(v)try{localStorage.setItem('theme',t)}catch(e){}}s(r.getAttribute('data-theme')||'light');b.addEventListener('click',function(){s(r.getAttribute('data-theme')==='dark'?'light':'dark',1)})})();</script>
 </body>
 </html>
