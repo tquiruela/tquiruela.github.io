@@ -73,9 +73,19 @@
     });
   }, { threshold: 0.35 }) : null;
 
+  /* The page markup uses small copies (img/s/*.webp, made by .github/scripts/small.py).
+     data-full holds the original: the project sheet shows it, and it is the fallback. */
+  function useFull(c) {
+    [c].concat([].slice.call(c.querySelectorAll('[data-full]'))).forEach(function (n) {
+      var f = n.getAttribute('data-full');
+      if (f) n.setAttribute(n.tagName === 'SOURCE' ? 'srcset' : 'src', f);
+    });
+  }
+
   function cloneMedia(node, eager) {
     var c = node.cloneNode(true);
     [].slice.call(c.tagName === 'IMG' ? [c] : c.querySelectorAll('img')).forEach(function (i) {
+      if (eager) useFull(c); else i.addEventListener('error', function () { useFull(c); }, { once: true });
       i.setAttribute('loading', eager ? 'eager' : 'lazy');
       i.setAttribute('decoding', 'async');
       i.setAttribute('draggable', 'false');
@@ -439,7 +449,10 @@
       if (dup) { b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
       var m = el('span', 'wc-card-m');
       var im = document.createElement('img');
-      im.src = it.img; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+      im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+      im.addEventListener('error', function () { im.src = it.img; }, { once: true });   // no small copy yet
+      var id = /~([A-Z0-9]+)\.jpeg$/.exec(it.img), nm = /^img\/([\w-]+)\.\w+$/.exec(it.img);
+      im.src = id ? 'img/s/cert-' + id[1] + '.webp' : nm ? 'img/s/' + nm[1] + '.webp' : it.img;
       m.appendChild(im);
       b.appendChild(m);
       var t2 = el('span', 'wc-card-b');
